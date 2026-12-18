@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Android app (offline WebView wrapper, package `com.kokannadian.phobos99`) with a signed release APK.
+- `web/`: offline mobile build bundled by the Android app, with local Three.js and persistent saves.
 - MIT License for the original source code and documentation.
 - Licensing notes clarifying that third-party trademarks remain excluded.
 

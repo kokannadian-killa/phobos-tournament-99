@@ -50,6 +50,18 @@ Touch devices get an on-screen joystick plus Fire, Alt, Jump, and Weapon buttons
 
 See [docs/CONTROLS.md](docs/CONTROLS.md) for the complete input reference.
 
+## Android app
+
+A signed Android APK is published on the [Releases](https://github.com/kokannadian-killa/phobos-tournament-99/releases) page as `PhobosTournament99-v1.0.0.apk`.
+It bundles the game and Three.js, so it plays fully offline. Download it on the phone, open it, and allow
+installation from that source if Android asks. Requires Android 7.0 or newer; the game runs in landscape.
+
+The Android wrapper lives in [`android/`](android/README.md). The copy of the game it bundles is in
+[`web/`](web): the mobile-oriented build (drag the arena to look, no pointer lock, local Three.js) with
+persistent local-storage saves. The root `index.html` remains the desktop browser version.
+
+<p align="center"><img src="docs/screenshots/screenshot-gameplay.png" alt="Gameplay on a phone-sized landscape screen" width="640"></p>
+
 ## Maps
 
 | Map | Frag target | Character |
@@ -110,6 +122,8 @@ No frameworks, bundlers, or npm dependencies.
 │   ├── CONTROLS.md             Full keyboard, mouse, touch, and tilt reference
 │   ├── DEVELOPMENT.md          Local workflow, tuning, and extension guide
 │   └── GAMEPLAY.md             Modes, maps, enemies, weapons, and scoring
+├── web/                        Offline mobile build bundled by the Android app
+├── android/                    Android WebView wrapper and no-Gradle build script
 └── .github/
     └── ISSUE_TEMPLATE/         Bug report and feature request templates
 ```

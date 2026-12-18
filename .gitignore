@@ -13,3 +13,12 @@ coverage/
 # Local environment
 .env
 .env.*
+
+# Android build intermediates and signing secrets
+android/apkbuild/
+signing/
+*.keystore
+*.jks
+*.idsig
+releases/
+originals/
