@@ -39,7 +39,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Offline WebView wrapper for PHOBOS TOURNAMENT '99 (v2.1.0 - 5 Maps • 3 Variants • 2028 Ready).
+ * Offline WebView wrapper for PHOBOS TOURNAMENT '99 (v2.2.0 - 5 Maps • 3 Variants • 2028 Ready).
  * Serves assets/www from https://appassets.androidplatform.net/ with zero network permissions,
  * exposes both window.PhobosNative (TTS announcer + typed haptics) and window.AndroidBridge (vibrate),
  * and supports API 30+ WindowInsetsController, API 33+ Predictive Back, and double-back-to-exit.
@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     private static final String BACK_JS =
         "(function(){" +
         "var vis=function(id){var e=document.getElementById(id);return !!e&&!e.classList.contains('hidden');};" +
+        "if(vis('profileModal')){var c=document.getElementById('btnCancelProfile');if(c){c.click();}return 'profile';}" +
         "if(vis('pauseModal')){var r=document.getElementById('btnResume');if(r){r.click();}return 'resumed';}" +
         "if(vis('endModal')){var m=document.getElementById('btnEndMenu');if(m){m.click();}return 'menu';}" +
         "if(vis('titleModal')){return 'exit';}" +
@@ -71,7 +72,7 @@ public class MainActivity extends Activity {
 
     private static final String AUTOPAUSE_JS =
         "(function(){var vis=function(id){var e=document.getElementById(id);return !!e&&!e.classList.contains('hidden');};" +
-        "if(vis('titleModal')||vis('pauseModal')||vis('endModal')){return 'noop';}" +
+        "if(vis('titleModal')||vis('pauseModal')||vis('endModal')||vis('profileModal')){return 'noop';}" +
         ESC + "return 'paused';})()";
 
     @SuppressLint("SetJavaScriptEnabled")

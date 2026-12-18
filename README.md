@@ -1,13 +1,13 @@
 # PHOBOS TOURNAMENT '99
 
-**Version 2.1.0 - 2028-Ready Edition (5 Maps, 3 Arena Variants)**
+**Version 2.2.0 - 2028-Ready Edition (5 Maps, 3 Arena Variants, Fighter Customization)**
 
 Copyright (c) 2026 Kaine Mathew Couture. All Rights Reserved. Proprietary license; see [LICENSE](LICENSE).
 
-A single-file browser arena shooter that blends Doom-style monsters with Unreal Tournament '99 presentation. Five textured maps, three atmospheric arena variants, local two-player split-screen, six weapons, UT99 mutators, procedural audio, and a save system, all in one HTML file, plus a signed, fully offline Android APK.
+A single-file browser arena shooter that blends Doom-style monsters with Unreal Tournament '99 presentation. Five textured maps, three atmospheric arena variants, local two-player split-screen, six weapons, fighter customization (callsigns, skins, colors, class perks, starting weapons), UT99 mutators, procedural audio, and a save system, all in one HTML file, plus a signed, fully offline Android APK.
 
 - **Repository:** https://github.com/kokannadian-killa/phobos-tournament-99
-- **Latest release:** [v2.1.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.1.0) (`PhobosTournament99-v2.1.0.apk`)
+- **Latest release:** [v2.2.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.2.0) (`PhobosTournament99-v2.2.0.apk`)
 - **Android package:** `com.kokannadian.phobos99` (Android 7.0 / API 24 and newer)
 
 <p align="center"><img src="docs/screenshots/screenshot-title.png" alt="Title screen with map, arena variant, mode, difficulty, gore, and mutator selectors" width="720"></p>
@@ -15,7 +15,8 @@ A single-file browser arena shooter that blends Doom-style monsters with Unreal 
 ## Table of contents
 
 1. [Overview](#overview)
-2. [v2.1.0 highlights](#v210-highlights)
+2. [v2.2.0 highlights](#v220-highlights)
+   - [v2.1.0 highlights](#v210-highlights)
 3. [Maps and arena variants](#maps-and-arena-variants)
 4. [Game modes, difficulty, gore, and mutators](#game-modes-difficulty-gore-and-mutators)
 5. [Weapons and combat](#weapons-and-combat)
@@ -39,6 +40,19 @@ A single-file browser arena shooter that blends Doom-style monsters with Unreal 
 Phobos Tournament '99 is an arena FPS played in first person. In solo and co-op you fight waves of Doom-inspired monsters and UT-style bots until you reach the map's frag target; the exit portal then unlocks and you step through it to clear the map. In 2P versus, two players fight each other on a split screen and the first to 10 frags wins.
 
 The whole game is plain HTML, CSS, and JavaScript with Three.js for WebGL rendering. There is no build step, package manager, or asset pipeline for the game itself. The Android app wraps the offline copy of the game in `web/` inside a native full-screen WebView.
+
+## v2.2.0 highlights
+
+- **Fighter customization ("Customize Fighters" on the title screen):** separate Player 1 and Player 2 profiles with a callsign (up to 16 characters), armor skin (Marine, Solaris, Spectre, Inferno, Valkyrie), accent/visor color (6 colors), fighter class perk, and starting weapon, with a live preview.
+- **Profiles are saved** in `localStorage` (`phobos99_profiles_v1`) and restored on the next launch. Edits are made on a draft, so **Cancel** discards them; **Reset Defaults** restores the selected player's defaults. Saved profiles are validated on load, so damaged or edited data falls back to defaults instead of breaking the game.
+- **Customization affects gameplay:**
+  - Perks: **Balanced** (100 HP, 50 shield), **Tank** (125 HP, 80 shield, 0.92x speed), **Runner** (85 HP, 35 shield, 1.18x speed), **Gunner** (100 HP, 50 shield, +50% starting ammo). Perk HP/shield also apply on respawn, and medkits no longer reduce a Tank below its perk HP.
+  - The chosen starting weapon is equipped at match start (Instagib still forces the Shock Rifle).
+  - The P1 skin appears on the HUD status face; skins and accent colors appear on the 2P fighter avatars; the P1 accent colors the ring/dot crosshair and the HUD face frame; kill-feed entries use each player's callsign and accent color.
+- **New arena art from the new build:** per-map floor textures (maps 2-5), per-map pillar textures, decorative crates, a blast door, energy cores, a textured exit-portal ring, and scorch marks left by explosions (hidden when gore is Off). The crates are non-solid so they cannot trap players or block routes.
+- **Android Back button** now closes the customization screen (discarding unsaved edits) instead of pausing the match behind it.
+- Everything from v2.1.0 is kept: 5 maps, 3 variants, UT99 mutators, touch DASH and WPN buttons, settings (volume, quality, haptics, auto-fire), medals, native TTS/haptics bridge, offline Three.js, and PWA.
+- Android `versionName 2.2.0`, `versionCode 4`, same package and signing key, so it upgrades v2.1.0 in place.
 
 ## v2.1.0 highlights
 
@@ -296,32 +310,32 @@ When a map is cleared faster than the stored best time for that map (or for the 
 
 | Item | Value |
 | --- | --- |
-| Release | [v2.1.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.1.0) |
-| File | [`PhobosTournament99-v2.1.0.apk`](https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.1.0/PhobosTournament99-v2.1.0.apk) |
-| Size | 1,238,523 bytes (about 1.2 MB) |
+| Release | [v2.2.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.2.0) |
+| File | [`PhobosTournament99-v2.2.0.apk`](https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.2.0/PhobosTournament99-v2.2.0.apk) |
+| Size | 1,627,646 bytes (about 1.6 MB) |
 | Package | `com.kokannadian.phobos99` |
-| Version | `versionName 2.1.0`, `versionCode 3` |
+| Version | `versionName 2.2.0`, `versionCode 4` |
 | SDK | `minSdk 24` (Android 7.0), `targetSdk 34` |
 | Permissions | `VIBRATE` only; no INTERNET permission, fully offline |
 | Orientation | Landscape (`sensorLandscape`), immersive full-screen |
-| SHA-256 | `55afc50544640e7ec43feef2955163a4cf303eb1f6d9a6205a9ff04b4a6b2b36` |
+| SHA-256 | `3ef547a4e8a8b5d9808d553c2191ffaefeed392b9dd33ec888253465c9a8a8f2` |
 
 **Install**
 
-1. On the phone, download `PhobosTournament99-v2.1.0.apk` from the release page.
+1. On the phone, download `PhobosTournament99-v2.2.0.apk` from the release page.
 2. Open the downloaded file. If Android asks, allow installs from that source (browser or file manager).
 3. Tap Install, then open **PHOBOS TOURNAMENT '99** from the launcher. Turn the phone sideways; the game is landscape only.
 
-**Upgrade from v1.0.0 or v2.0.0:** v2.1.0 is signed with the same release key, so installing it over the older version upgrades in place and keeps saved progress. If Android reports a signature conflict, the installed copy was signed with a different key; uninstall it first (this removes its saves).
+**Upgrade from v1.0.0, v2.0.0, or v2.1.0:** v2.2.0 is signed with the same release key, so installing it over the older version upgrades in place and keeps saved progress. If Android reports a signature conflict, the installed copy was signed with a different key; uninstall it first (this removes its saves).
 
 **Verify the download (optional):**
 
 ```bash
-sha256sum PhobosTournament99-v2.1.0.apk
-# expected: 55afc50544640e7ec43feef2955163a4cf303eb1f6d9a6205a9ff04b4a6b2b36
+sha256sum PhobosTournament99-v2.2.0.apk
+# expected: 3ef547a4e8a8b5d9808d553c2191ffaefeed392b9dd33ec888253465c9a8a8f2
 ```
 
-**Back button in the app:** during a match it pauses; on the pause screen it resumes; on the end-of-match screen it returns to the main menu; on the main menu, press Back twice within 2 seconds to exit. The match pauses automatically when the app goes to the background. Bluetooth and USB gamepads work in the app.
+**Back button in the app:** during a match it pauses; on the pause screen it resumes; on the end-of-match screen it returns to the main menu; on the main menu, press Back twice within 2 seconds to exit. If the fighter customization screen is open, Back closes it without saving. The match pauses automatically when the app goes to the background. Bluetooth and USB gamepads work in the app.
 
 ## Running in a browser and installing as a PWA
 
@@ -337,7 +351,7 @@ python3 -m http.server 8080
 
 Then open `http://localhost:8080/` (desktop) or `http://localhost:8080/web/` (offline mobile build).
 
-**PWA:** `web/` includes `manifest.webmanifest` and a service worker (`sw.js`, cache `phobos99-v2.1.0`) that caches the game and Three.js for offline play. Serve `web/` over HTTPS or localhost, open it in Chrome or another PWA-capable browser, and use **Install app** / **Add to Home screen**. Service workers do not run from `file://` URLs.
+**PWA:** `web/` includes `manifest.webmanifest` and a service worker (`sw.js`, cache `phobos99-v2.2.0`) that caches the game and Three.js for offline play. Serve `web/` over HTTPS or localhost, open it in Chrome or another PWA-capable browser, and use **Install app** / **Add to Home screen**. Service workers do not run from `file://` URLs.
 
 ## Building the Android APK from source
 
@@ -355,7 +369,7 @@ Set `ANDROID_TOOLS` to a folder containing `jdk-17*`, the build-tools folder, an
 keytool -genkeypair -keystore signing/phobos99-release.keystore -alias phobos99 \
   -keyalg RSA -keysize 4096 -validity 10000
 
-KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> VERSION=2.1.0 android/build-apk.sh
+KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> VERSION=2.2.0 android/build-apk.sh
 ```
 
 The script copies `web/` into the APK assets, compiles, aligns, signs (v1/v2/v3), verifies, and writes `releases/PhobosTournament99-v<VERSION>.apk`. The script's default `VERSION` is `2.0.0`, so pass `VERSION=2.1.0` for the current release.
@@ -422,7 +436,7 @@ The `releases/`, `signing/`, and `originals/` folders are local working folders 
 - [Development guide](docs/DEVELOPMENT.md): running locally, tuning values, adding content, testing.
 - [Changelog](CHANGELOG.md): version history.
 
-Note: some files under `docs/` were written for the original three-map build and do not yet describe every v2.x feature; this README reflects v2.1.0.
+Note: some files under `docs/` were written for the original three-map build and do not yet describe every v2.x feature; this README reflects v2.2.0.
 
 ## Known constraints
 

@@ -1,7 +1,7 @@
 # Android app
 
 A small native Android wrapper (one Java activity, no AndroidX, no Gradle) that runs the game offline
-inside a full-screen WebView. Current release: **v2.1.0** (`PhobosTournament99-v2.1.0.apk`).
+inside a full-screen WebView. Current release: **v2.2.0** (`PhobosTournament99-v2.2.0.apk`).
 
 ## How it works
 
@@ -38,11 +38,11 @@ Set `ANDROID_TOOLS` to a folder containing `jdk-17*`, the build-tools folder and
 keytool -genkeypair -keystore signing/phobos99-release.keystore -alias phobos99 \
   -keyalg RSA -keysize 4096 -validity 10000
 
-KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> VERSION=2.1.0 android/build-apk.sh
+KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> VERSION=2.2.0 android/build-apk.sh
 ```
 
 The signed APK is written to `releases/PhobosTournament99-v<VERSION>.apk`. The script's default `VERSION`
-is `2.0.0`, so pass `VERSION=2.1.0` to name the output for the current release.
+is `2.0.0`, so pass `VERSION=2.2.0` to name the output for the current release.
 
 Keep a private backup of the release keystore and its password (both are excluded from Git). Android only
 installs an update over an existing install if it is signed with the same key.
@@ -52,15 +52,15 @@ builds and verifies a debug-signed APK on pushes and pull requests to `main`.
 
 ## Install
 
-Download `PhobosTournament99-v2.1.0.apk` from the
-[v2.1.0 release](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.1.0), open it on
+Download `PhobosTournament99-v2.2.0.apk` from the
+[v2.2.0 release](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.2.0), open it on
 the phone and allow installs from that source if Android asks. Requires Android 7.0 (API 24) or newer.
-v2.1.0 is signed with the same release key as v1.0.0 and v2.0.0, so it upgrades in place.
+v2.2.0 is signed with the same release key as v1.0.0, v2.0.0, and v2.2.0, so it upgrades in place.
 
 | Item | Value |
 | --- | --- |
 | Package | `com.kokannadian.phobos99` |
-| Version | `versionName 2.1.0`, `versionCode 3` |
+| Version | `versionName 2.2.0`, `versionCode 4` |
 | SDK | `minSdk 24`, `targetSdk 34` |
 | Permissions | `VIBRATE` only |
 | SHA-256 | `55afc50544640e7ec43feef2955163a4cf303eb1f6d9a6205a9ff04b4a6b2b36` |

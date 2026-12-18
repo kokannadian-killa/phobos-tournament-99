@@ -2,37 +2,38 @@
                         P H O B O S   T O U R N A M E N T   ' 9 9
 ================================================================================
 
-  Version 2.1.0 - 2028-Ready Edition (5 Maps, 3 Arena Variants)
+  Version 2.2.0 - 2028-Ready Edition (5 Maps, 3 Arena Variants, Fighter Customization)
 
   Copyright (c) 2026 Kaine Mathew Couture
   All Rights Reserved. Proprietary license (see LICENSE and section 19)
 
   Repository      : https://github.com/kokannadian-killa/phobos-tournament-99
-  Latest release  : https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.1.0
+  Latest release  : https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.2.0
   Android package : com.kokannadian.phobos99 (Android 7.0 / API 24 and newer)
 
 
 CONTENTS
 --------------------------------------------------------------------------------
    1. Overview
-   2. v2.1.0 Highlights
-   3. Maps and Arena Variants
-   4. Game Modes, Difficulty, Gore, and Mutators
-   5. Weapons and Combat
-   6. Enemies and Pickups
-   7. Controls
-   8. HUD
-   9. Settings
-  10. Audio, Announcer, and Haptics
-  11. Progression, Saves, Records, and Medals
-  12. Android APK: Install and Upgrade
-  13. Running in a Browser and Installing as a PWA
-  14. Building the Android APK from Source
-  15. Tech Stack
-  16. Repository Layout
-  17. Documentation
-  18. Known Constraints
-  19. License, Third-Party Attributions, and Disclaimer
+   2. v2.2.0 Highlights
+   3. v2.1.0 Highlights
+   4. Maps and Arena Variants
+   5. Game Modes, Difficulty, Gore, and Mutators
+   6. Weapons and Combat
+   7. Enemies and Pickups
+   8. Controls
+   9. HUD
+   10. Settings
+   11. Audio, Announcer, and Haptics
+   12. Progression, Saves, Records, and Medals
+   13. Android APK: Install and Upgrade
+   14. Running in a Browser and Installing as a PWA
+   15. Building the Android APK from Source
+   16. Tech Stack
+   17. Repository Layout
+   18. Documentation
+   19. Known Constraints
+   20. License, Third-Party Attributions, and Disclaimer
 
 
 1. OVERVIEW
@@ -54,7 +55,42 @@ game itself. The Android app wraps the offline copy of the game in "web/"
 inside a native full-screen WebView.
 
 
-2. V2.1.0 HIGHLIGHTS
+2. V2.2.0 HIGHLIGHTS
+------------------------------------------------------------------------
+
+  - Fighter customization ("CUSTOMIZE FIGHTERS" on the title screen):
+    separate Player 1 and Player 2 profiles with a callsign (up to 16
+    characters), armor skin (Marine, Solaris, Spectre, Inferno, Valkyrie),
+    accent/visor color (6 colors), fighter class perk, and starting weapon,
+    with a live preview.
+  - Profiles are saved in localStorage (phobos99_profiles_v1) and restored
+    on the next launch. Edits are made on a draft, so CANCEL discards them;
+    RESET DEFAULTS restores the selected player's defaults. Saved profiles
+    are validated on load, so damaged data falls back to defaults.
+  - Customization affects gameplay:
+      * Balanced: 100 HP, 50 shield, 1.0x speed
+      * Tank:     125 HP, 80 shield, 0.92x speed
+      * Runner:    85 HP, 35 shield, 1.18x speed
+      * Gunner:   100 HP, 50 shield, +50% starting ammo
+    Perk HP/shield also apply on respawn, and medkits no longer reduce a
+    Tank below its perk HP. The chosen starting weapon is equipped at match
+    start (Instagib still forces the Shock Rifle). The P1 skin appears on
+    the HUD status face; skins and accent colors appear on the 2P fighter
+    avatars; the P1 accent colors the ring/dot crosshair and face frame;
+    kill-feed entries use each player's callsign and accent color.
+  - New arena art from the new build: per-map floor textures (maps 2-5),
+    per-map pillar textures, decorative crates, a blast door, energy cores,
+    a textured exit-portal ring, and scorch marks from explosions (hidden
+    when gore is Off). Crates are non-solid so they cannot trap players.
+  - The Android Back button closes the customization screen (discarding
+    unsaved edits) instead of pausing the match behind it.
+  - Everything from v2.1.0 is kept: 5 maps, 3 variants, UT99 mutators,
+    touch DASH and WPN buttons, settings, medals, native TTS/haptics
+    bridge, offline Three.js, and PWA support.
+  - Android versionName 2.2.0, versionCode 4, same package and signing
+    key, so it upgrades v2.1.0 in place.
+
+V2.1.0 HIGHLIGHTS
 --------------------------------------------------------------------------------
   - 5 completable textured maps: Phobos Deck '99, Lava Spire, Facing Catwalks,
     Toxic Foundry, and Astral Citadel.
@@ -402,40 +438,40 @@ Post-match medals
 
 12. ANDROID APK: INSTALL AND UPGRADE
 --------------------------------------------------------------------------------
-  Release      : v2.1.0
-                 https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.1.0
-  File         : PhobosTournament99-v2.1.0.apk
-  Download     : https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.1.0/PhobosTournament99-v2.1.0.apk
-  Size         : 1,238,523 bytes (about 1.2 MB)
+  Release      : v2.2.0
+                 https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.2.0
+  File         : PhobosTournament99-v2.2.0.apk
+  Download     : https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.2.0/PhobosTournament99-v2.2.0.apk
+  Size         : 1,627,646 bytes (about 1.6 MB)
   Package      : com.kokannadian.phobos99
-  Version      : versionName 2.1.0, versionCode 3
+  Version      : versionName 2.2.0, versionCode 4
   SDK          : minSdk 24 (Android 7.0), targetSdk 34
   Permissions  : VIBRATE only; no INTERNET permission, fully offline
   Orientation  : Landscape (sensorLandscape), immersive full-screen
-  SHA-256      : 55afc50544640e7ec43feef2955163a4cf303eb1f6d9a6205a9ff04b4a6b2b36
+  SHA-256      : 3ef547a4e8a8b5d9808d553c2191ffaefeed392b9dd33ec888253465c9a8a8f2
 
 Install
 
-  1. On the phone, download PhobosTournament99-v2.1.0.apk from the release
+  1. On the phone, download PhobosTournament99-v2.2.0.apk from the release
      page.
   2. Open the downloaded file. If Android asks, allow installs from that
      source (browser or file manager).
   3. Tap Install, then open "Phobos Tournament '99" from the launcher. Turn the
      phone sideways; the game is landscape only.
 
-Upgrade from v1.0.0 or v2.0.0
+Upgrade from v1.0.0, v2.0.0, or v2.1.0
 
-v2.1.0 is signed with the same release key, so installing it over the older
+v2.2.0 is signed with the same release key, so installing it over the older
 version upgrades in place and keeps saved progress. If Android reports a
 signature conflict, the installed copy was signed with a different key;
 uninstall it first (this removes its saves).
 
 Verify the download (optional)
 
-  sha256sum PhobosTournament99-v2.1.0.apk
+  sha256sum PhobosTournament99-v2.2.0.apk
 
   Expected:
-  55afc50544640e7ec43feef2955163a4cf303eb1f6d9a6205a9ff04b4a6b2b36
+  3ef547a4e8a8b5d9808d553c2191ffaefeed392b9dd33ec888253465c9a8a8f2
 
 Back button in the app
 
@@ -462,7 +498,7 @@ Then open http://localhost:8080/ (desktop) or http://localhost:8080/web/
 (offline mobile build).
 
 PWA: web/ includes manifest.webmanifest and a service worker (sw.js, cache
-"phobos99-v2.1.0") that caches the game and Three.js for offline play. Serve
+"phobos99-v2.2.0") that caches the game and Three.js for offline play. Serve
 web/ over HTTPS or localhost, open it in Chrome or another PWA-capable
 browser, and use "Install app" / "Add to Home screen". Service workers do not
 run from file:// URLs.
@@ -487,11 +523,11 @@ individually.
     -alias phobos99 -keyalg RSA -keysize 4096 -validity 10000
 
   KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> \
-    VERSION=2.1.0 android/build-apk.sh
+    VERSION=2.2.0 android/build-apk.sh
 
 The script copies web/ into the APK assets, compiles, aligns, signs (v1/v2/v3),
 verifies, and writes releases/PhobosTournament99-v<VERSION>.apk. The script's
-default VERSION is 2.0.0, so pass VERSION=2.1.0 for the current release.
+default VERSION is 2.0.0, so pass VERSION=2.2.0 for the current release.
 
 Keystore backup warning: the release keystore
 (signing/phobos99-release.keystore) and its password are excluded from Git.
@@ -576,7 +612,7 @@ Releases page.
   Changelog           CHANGELOG.md          Version history
 
 Note: some files under docs/ were written for the original three-map build and
-do not yet describe every v2.x feature; this README reflects v2.1.0.
+do not yet describe every v2.x feature; this README reflects v2.2.0.
 
 
 18. KNOWN CONSTRAINTS

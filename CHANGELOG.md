@@ -10,6 +10,32 @@ All notable changes to this project are documented here.
 - **Documentation:** Added a detailed README.md and a plain-text README.txt for v2.1.0, updated DISCLAIMER.md to the proprietary license, and updated android/README.md for v2.1.0 (VIBRATE permission only, offline native TextToSpeech and haptics bridge, PhobosTournament99-v2.1.0.apk).
 - **`.gitignore`:** Hardened to ignore OS and editor junk, `.env` and secret files, signing keys and keystores (`signing/`, `*.keystore`, `*.jks`, `*.p12`, `*.pem`, `*.key`, password files), Android/Gradle build intermediates and outputs (`android/apkbuild/`, `.gradle/`, `*.apk`, `*.aab`, `*.idsig`), `releases/`, `originals/`, and logs/temp files.
 
+## [2.2.0] - 2026-12-17
+
+### Added
+
+- **Fighter customization** (from the new Phobos zips), merged into the v2.1.0 build: "CUSTOMIZE FIGHTERS" on the title screen opens an Armory & Skins editor with Player 1 / Player 2 tabs, callsign, armor skin (Marine, Solaris, Spectre, Inferno, Valkyrie), accent/visor color, starting weapon, fighter class perk (Balanced, Tank, Runner, Gunner), live preview, Save & Close, Reset Defaults, and Cancel.
+- Profiles persist in `localStorage` under `phobos99_profiles_v1` and are validated on load.
+- Perks change starting HP, shield, movement speed, and starting ammo, and apply again on respawn. The chosen starting weapon is equipped at match start (Instagib still overrides it).
+- Skins and accents show on the HUD status face, the 2P fighter avatars, the ring/dot crosshair, and the face frame; kill-feed entries show each player's callsign in their accent color.
+- **New arena art** from the new build: per-map floor textures (maps 2-5), per-map pillar textures, decorative crates, blast door and energy cores, textured exit-portal ring, and explosion scorch marks (hidden when gore is Off).
+- Title screen summary line showing each player's callsign, perk, and P1 starting weapon.
+
+### Changed
+
+- Android `versionName 2.2.0`, `versionCode 4`; same package `com.kokannadian.phobos99` and same release signing key, so it upgrades v2.1.0 in place.
+- Android Back button closes the customization screen (discarding unsaved edits); auto-pause on background ignores it while open.
+- PWA service worker cache bumped to `phobos99-v2.2.0`.
+- Medkits no longer lower HP when a Tank is above 100 HP; mega health never lowers HP.
+- Decorative crates are non-solid so they cannot trap players or block routes.
+
+### Fixed
+
+- The new zips' `index.html` still had the `texPad` / `TEX_PAD_URI` temporal-dead-zone startup crash, loaded Three.js from the CDN, and dropped the v2.1.0 mutators, touch DASH/WPN buttons, volume/quality/haptics/auto-fire settings, native TTS bridge, and PWA support. The new content was merged into v2.1.0 instead of replacing it, so none of these returned.
+- The new zips' customization edited the live profile directly, so closing without saving kept the unsaved changes; editing now happens on a draft and Cancel discards it.
+- Space and arrow keys typed in the callsign field were swallowed by the game's key handler.
+- The new zips' Android project used package `com.phobos99.game` (would install as a separate app), requested the INTERNET permission, and had unescaped quotes in `MainActivity.java`. It was not used; the existing `com.kokannadian.phobos99` wrapper was kept. Its other wrapper changes (target SDK 35, dark theme, edge-to-edge) were already matched or not needed, and SDK 35 is not installed in the build environment.
+
 ## [2.1.0] - 2026-12-17
 
 ### Added
