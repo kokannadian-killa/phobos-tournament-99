@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Added
+
+- MIT License for the original source code and documentation.
+- Licensing notes clarifying that third-party trademarks remain excluded.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added

@@ -8,4 +8,4 @@ The game uses original procedural art, generated textures and sprites, and synth
 
 References to weapon names, bot names, enemy archetypes, and presentation styles are homage. They do not grant any rights to the underlying intellectual property.
 
-No open-source license has been added to this repository. Do not redistribute the game or its documentation without permission from the rights holder.
+The source code and documentation in this repository are licensed under the MIT License. That license applies only to original material in this repository. It does not grant any rights to Doom, Unreal Tournament, or other third-party intellectual property, including names, characters, or trademarks.

@@ -100,6 +100,7 @@ No frameworks, bundlers, or npm dependencies.
 ```
 .
 ├── index.html                  Complete game
+├── LICENSE                     MIT License
 ├── README.md                   Project overview and quick start
 ├── CHANGELOG.md                Version history
 ├── CONTRIBUTING.md             Contribution guidance
@@ -140,4 +141,4 @@ Initial repository import. The game is playable and feature-complete as provided
 
 This is a fan-made tribute. Doom and Unreal Tournament are trademarks of their respective owners. The project uses original procedural art and synthesized audio, and is not affiliated with or endorsed by id Software, Bethesda, Epic Games, or Digital Extremes. See [DISCLAIMER.md](DISCLAIMER.md).
 
-No open-source license has been added to this repository. Add one before distributing or accepting external contributions.
+The source code is available under the MIT License. That license covers the original code and documentation in this repository only. It does not grant rights to Doom, Unreal Tournament, or other third-party intellectual property. See [LICENSE](LICENSE).
