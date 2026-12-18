@@ -7,7 +7,7 @@ Thanks for considering a contribution.
 - Open an issue for large changes, new maps, new modes, or structural refactors so the approach can be discussed first.
 - Keep changes focused. A bug fix should not include unrelated tuning.
 - Do not add copyrighted Doom, Unreal Tournament, or other third-party assets. This project uses original procedural art and synthesized audio.
-- This project is licensed under the MIT License. By contributing, you agree that your contributions are licensed under the same terms.
+- This project is proprietary: Copyright (c) 2026 Kaine Mathew Couture, All Rights Reserved (see [LICENSE](LICENSE)). By contributing, you agree that your contribution becomes part of the project under those terms.
 
 ## Development setup
 

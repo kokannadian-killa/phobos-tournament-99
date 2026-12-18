@@ -1,21 +1,27 @@
 # Android app
 
 A small native Android wrapper (one Java activity, no AndroidX, no Gradle) that runs the game offline
-inside a full-screen WebView.
+inside a full-screen WebView. Current release: **v2.1.0** (`PhobosTournament99-v2.1.0.apk`).
 
 ## How it works
 
-- The game files in [`../web`](../web) are packaged into `assets/www/` inside the APK.
+- The game files in [`../web`](../web) are packaged into `assets/www/` inside the APK, including local
+  Three.js r128 (`web/vendor/three.min.js`), so the game never needs the network.
 - `MainActivity` serves them to the WebView from the fixed secure origin
-  `https://appassets.androidplatform.net/` by intercepting requests. Nothing is loaded from the network,
-  and the app declares **no permissions** (not even INTERNET). Using an https origin keeps WebGL and
-  `localStorage` (save games) working like a normal web page.
+  `https://appassets.androidplatform.net/` by intercepting requests. Nothing is loaded from the network.
+  The app declares only the `android.permission.VIBRATE` permission (not INTERNET). Using an https origin
+  keeps WebGL and `localStorage` (save games) working like a normal web page.
 - Landscape only (`sensorLandscape`), immersive full-screen (hides status and navigation bars, draws into
-  the display cutout on Android 9+), screen kept awake while playing.
+  the display cutout on Android 9+; API 30+ `WindowInsetsController`), screen kept awake while playing.
 - JavaScript, DOM storage and audio without a user gesture are enabled; zoom and long-press selection are off.
+- **Native bridge:** the activity exposes `window.PhobosNative` (native Android `TextToSpeech` announcer
+  voice lines that work offline inside the WebView, plus typed `VibrationEffect` haptics) and
+  `window.AndroidBridge` (`vibrate(ms)`). Haptics respect the in-game Haptics setting.
 - **Back button:** during a match it pauses; on the pause screen it resumes; on the end-of-match screen it
-  returns to the main menu; on the main menu it exits the app.
+  returns to the main menu; on the main menu, press Back twice within 2 seconds to exit (a toast says
+  "Press Back again to exit"). Android 13+ Predictive Back (`OnBackInvokedCallback`) is supported.
 - When the app goes to the background during a match, the match is paused automatically.
+- Bluetooth and USB gamepads are supported through the WebView's Gamepad API.
 
 ## Requirements
 
@@ -32,14 +38,33 @@ Set `ANDROID_TOOLS` to a folder containing `jdk-17*`, the build-tools folder and
 keytool -genkeypair -keystore signing/phobos99-release.keystore -alias phobos99 \
   -keyalg RSA -keysize 4096 -validity 10000
 
-KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> android/build-apk.sh
+KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> VERSION=2.1.0 android/build-apk.sh
 ```
 
-The signed APK is written to `releases/PhobosTournament99-v1.0.0.apk`.
+The signed APK is written to `releases/PhobosTournament99-v<VERSION>.apk`. The script's default `VERSION`
+is `2.0.0`, so pass `VERSION=2.1.0` to name the output for the current release.
+
+Keep a private backup of the release keystore and its password (both are excluded from Git). Android only
+installs an update over an existing install if it is signed with the same key.
+
+A GitHub Actions workflow ([`.github/workflows/android-apk.yml`](../.github/workflows/android-apk.yml))
+builds and verifies a debug-signed APK on pushes and pull requests to `main`.
 
 ## Install
 
-Download the APK from the GitHub Releases page, open it on the phone and allow installs from that source
-if Android asks. Requires Android 7.0 (API 24) or newer.
+Download `PhobosTournament99-v2.1.0.apk` from the
+[v2.1.0 release](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.1.0), open it on
+the phone and allow installs from that source if Android asks. Requires Android 7.0 (API 24) or newer.
+v2.1.0 is signed with the same release key as v1.0.0 and v2.0.0, so it upgrades in place.
 
-Package: `com.kokannadian.phobos99`
+| Item | Value |
+| --- | --- |
+| Package | `com.kokannadian.phobos99` |
+| Version | `versionName 2.1.0`, `versionCode 3` |
+| SDK | `minSdk 24`, `targetSdk 34` |
+| Permissions | `VIBRATE` only |
+| SHA-256 | `55afc50544640e7ec43feef2955163a4cf303eb1f6d9a6205a9ff04b4a6b2b36` |
+
+## License
+
+Copyright (c) 2026 Kaine Mathew Couture. All Rights Reserved. See [LICENSE](../LICENSE).

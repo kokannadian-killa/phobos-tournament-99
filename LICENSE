@@ -1,21 +1,144 @@
-MIT License
+ALL RIGHTS RESERVED - PROPRIETARY LICENSE
+PHOBOS TOURNAMENT '99
 
-Copyright (c) 2026 Kaine Mathew Couture
+Copyright (c) 2026 Kaine Mathew Couture. All Rights Reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. OWNERSHIP
+------------
+This project, PHOBOS TOURNAMENT '99, including all original source code,
+scripts, build files, assets (including art, textures, sprites, icons, and
+audio), user interface designs, documentation, and other original materials in
+this repository and in its distributed builds (including the Android APK), is
+the proprietary property of Kaine Mathew Couture.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+Copyright (c) 2026 Kaine Mathew Couture. All Rights Reserved.
+
+
+2. RESERVATION OF RIGHTS
+------------------------
+All rights are reserved by Kaine Mathew Couture. No license, express or
+implied, is granted to any person except as stated in Section 3 or in a
+separate written agreement signed by Kaine Mathew Couture.
+
+
+3. PERMITTED USE
+----------------
+Without asking for permission, you may:
+
+  (a) view this repository on GitHub and use the GitHub features GitHub's
+      Terms of Service provide (such as viewing and forking within GitHub);
+  (b) download and install the official Android APK published on this
+      project's GitHub Releases page, and play the game, for your own
+      personal, non-commercial use.
+
+These permissions do not transfer any ownership and may be withdrawn by the
+copyright holder.
+
+
+4. RESTRICTIONS
+---------------
+Except as permitted in Section 3, or with the prior written permission of
+Kaine Mathew Couture, you may NOT, in whole or in part, and whether for
+commercial or non-commercial purposes:
+
+  (a) copy, reproduce, or duplicate the project or any part of it;
+  (b) modify, adapt, translate, port, or create derivative works from it;
+  (c) distribute, publish, upload, mirror, share, sell, rent, lease, lend,
+      or otherwise make it available to others, including on app stores or
+      other websites;
+  (d) sublicense or otherwise grant rights in it to anyone;
+  (e) use it, or any part of it, commercially or non-commercially;
+  (f) remove, alter, or obscure any copyright, license, or ownership notice.
+
+Any use not expressly permitted by this license is prohibited.
+
+
+5. PERMISSION REQUESTS
+----------------------
+Requests for permission to copy, modify, distribute, license, or otherwise use
+this project must be made in writing to the copyright holder, Kaine Mathew
+Couture, and permission is granted only in writing. Permission for one use does
+not imply permission for any other use.
+
+
+6. CONTRIBUTIONS
+----------------
+Unless agreed otherwise in writing, contributions accepted into this project
+become part of the proprietary project and are subject to this license, with
+copyright in the contribution assigned to or licensed for use by Kaine Mathew
+Couture.
+
+
+7. NO WARRANTY
+--------------
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. TO THE MAXIMUM EXTENT
+PERMITTED BY LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH
+THE PROJECT OR THE USE OR OTHER DEALINGS IN THE PROJECT.
+
+
+8. ENFORCEMENT
+--------------
+Unauthorized copying, modification, distribution, sublicensing, or use of this
+project may violate copyright and other applicable laws and may result in
+civil and/or criminal liability. The copyright holder reserves the right to
+pursue all remedies available under applicable law.
+
+
+9. PREVIOUS LICENSE
+-------------------
+Earlier versions of this repository were published with an MIT License notice.
+This proprietary license applies to the project from the date it was adopted.
+It does not revoke permissions that the MIT License granted for copies
+obtained while that notice applied to them.
+
+
+--------------------------------------------------------------------------------
+THIRD-PARTY COMPONENTS
+--------------------------------------------------------------------------------
+The following bundled component is NOT owned by Kaine Mathew Couture and is
+NOT covered by the proprietary terms above. It remains under its own license.
+
+Three.js r128 (web/vendor/three.min.js)
+  Copyright 2010-2021 Three.js Authors
+  SPDX-License-Identifier: MIT
+  Licensed under the MIT License:
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  THE SOFTWARE.
+
+The Android platform libraries used to build the APK are part of the Android
+SDK and remain under their own licenses.
+
+
+--------------------------------------------------------------------------------
+TRADEMARK EXCLUSION
+--------------------------------------------------------------------------------
+This is a fan-made tribute. Doom, Unreal Tournament, and related names,
+characters, and marks are trademarks of their respective owners, including
+id Software, Bethesda Softworks, Epic Games, and Digital Extremes. The
+copyright claimed in this license covers only the original code, art, audio,
+and documentation created for this project. It does not claim or grant any
+rights to Doom, Unreal Tournament, or any other third-party intellectual
+property, including names, characters, or trademarks. See DISCLAIMER.md.
+
+
+Copyright (c) 2026 Kaine Mathew Couture. All Rights Reserved.
