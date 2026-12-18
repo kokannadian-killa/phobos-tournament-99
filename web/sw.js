@@ -1,4 +1,4 @@
-const CACHE = 'phobos99-v2.0.0';
+const CACHE = 'phobos99-v2.1.0';
 const ASSETS = ['./', './index.html', './vendor/three.min.js', './manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

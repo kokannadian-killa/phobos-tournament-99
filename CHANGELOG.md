@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here.
 
+## [2.1.0] - 2026-12-17
+
+### Added
+
+- **5 Completable Textured Maps**: Added **4. Toxic Foundry** (20 Frags, bio-chemical acid vats & dual bridge catwalks) and **5. Astral Citadel** (24 Frags, ancient stone/lava citadel) alongside Phobos Deck '99, Lava Spire, and Facing Catwalks.
+- **3 Arena Variants**: `Standard`, `Blood Moon`, and `Hyper Night` atmospheric lighting/fog modifiers selectable on the Title Screen.
+- **13 New High-Resolution WebP Arena Textures**: Custom deck, lava, void, acid, barrel, jump pad, 4 skyboxes, and 3 new arena wall sets bundled offline.
+- **Upgraded Android Wrapper (`v2.1.0`, `versionCode=3`)**: Unified `window.PhobosNative` (native Android `TextToSpeech` + typed `VibrationEffect` haptics) and `window.AndroidBridge` (`vibrate(ms)`), API 30+ `WindowInsetsController` immersive mode, hardware-accelerated WebView with `setOffscreenPreRaster(true)`, API 33+ Predictive Back, and double-Back-to-exit toast on the Title Screen.
+
+### Fixed
+
+- **Critical startup crash (TDZ `ReferenceError`)**: Fixed `Cannot access 'TEX_PAD_URI' before initialization` (and `TEX_BARREL_URI` / `artLoader`) caused by `texPad`/`texBarrel` being evaluated before their URI constants and `artLoader` were declared.
+- **Android Java compile syntax error**: Fixed unescaped double quotes (`""title""`) in the incoming `MainActivity.java` back-button handler.
+- **5-Map UI & state consistency**: Fixed remaining hardcoded 3-map labels (`1/3` -> `1/5`, `three distinct` -> `five distinct`, `unlockedMaps` array length 3 -> 5).
+- **Settings Haptics gating**: Wired `haptic(ms)` to respect the Pause menu Haptics toggle.
+- **Offline Three.js & Zero 404s**: Switched `web/index.html` from CDN Three.js to local `vendor/three.min.js` and added inline favicon so both mobile and desktop run with zero console errors.
+
 ## [2.0.0] - 2026-12-17
 
 ### Added

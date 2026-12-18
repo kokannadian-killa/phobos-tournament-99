@@ -1,12 +1,12 @@
 # PHOBOS TOURNAMENT '99
 
-A single-file browser arena shooter that blends Doom-style monsters with Unreal Tournament '99 presentation. Three textured maps, local two-player split-screen, six weapons, procedural audio, and a save system, all in one HTML file.
+A single-file browser arena shooter that blends Doom-style monsters with Unreal Tournament '99 presentation. Five textured maps, local two-player split-screen, six weapons, procedural audio, and a save system, all in one HTML file.
 
 The entire game ships as `index.html`. There is no build step, package manager, or asset pipeline.
 
 ## Highlights
 
-- Three hand-built arenas with distinct layouts, palettes, hazards, and frag targets.
+- Five hand-built arenas (plus 3 atmospheric Arena Variants: Standard, Blood Moon, Hyper Night) with distinct layouts, palettes, hazards, and frag targets.
 - 1P campaign, 2P split-screen co-op, and 2P split-screen versus.
 - Six weapons with primary and alternate fire, including shock combos and explosive splash damage.
 - Doom-inspired enemies plus UT-style bot opponents and a Cyber-Baron boss.
@@ -20,7 +20,7 @@ The entire game ships as `index.html`. There is no build step, package manager, 
 - Live Corner Radar/Minimap, directional hit indicators, 3D floating damage numbers, Cyber-Baron boss bar, U-Damage Amp timer, and FPS counter.
 - Offline UT99 Mutators (`INSTAGIB`, `LOW GRAV`, `VAMPIRE`, `TURBO`), per-map Best Time/Frags records, and 7 post-match Medals.
 - Persistent Settings panel (FOV, sensitivity, Invert Y, crosshair style, camera shake, quality preset, master volume, haptics, auto-fire) + offline PWA support.
-- Native Android APK (`v2.0.0`) with offline Three.js, native `TextToSpeech` announcer, `VibrationEffect` haptics, predictive back, and zero network permissions.
+- Native Android APK (`v2.1.0`) with offline Three.js, native `TextToSpeech` announcer, `VibrationEffect` haptics, predictive back, and zero network permissions.
 
 ## Quick start
 
@@ -58,7 +58,7 @@ See [docs/CONTROLS.md](docs/CONTROLS.md) for the complete input reference.
 
 ## Android app
 
-A signed Android APK is published on the [Releases](https://github.com/kokannadian-killa/phobos-tournament-99/releases) page as `PhobosTournament99-v2.0.0.apk`.
+A signed Android APK is published on the [Releases](https://github.com/kokannadian-killa/phobos-tournament-99/releases) page as `PhobosTournament99-v2.1.0.apk`.
 It bundles the game and Three.js, so it plays fully offline. Download it on the phone, open it, and allow
 installation from that source if Android asks. Requires Android 7.0 or newer; the game runs in landscape.
 

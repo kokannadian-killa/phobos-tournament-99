@@ -15,6 +15,8 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
@@ -25,6 +27,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
@@ -36,9 +39,10 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Offline WebView wrapper for PHOBOS TOURNAMENT '99 (v2.0.0 - 2028 Ready).
+ * Offline WebView wrapper for PHOBOS TOURNAMENT '99 (v2.1.0 - 5 Maps • 3 Variants • 2028 Ready).
  * Serves assets/www from https://appassets.androidplatform.net/ with zero network permissions,
- * plus native Android TextToSpeech announcer and VibrationEffect haptics via window.PhobosNative.
+ * exposes both window.PhobosNative (TTS announcer + typed haptics) and window.AndroidBridge (vibrate),
+ * and supports API 30+ WindowInsetsController, API 33+ Predictive Back, and double-back-to-exit.
  */
 public class MainActivity extends Activity {
     static final String TAG = "Phobos99";
@@ -50,6 +54,7 @@ public class MainActivity extends Activity {
     private volatile boolean ttsReady = false;
     private Vibrator vibrator;
     private OnBackInvokedCallback backCallback;
+    private long lastBackPressMs = 0L;
 
     private static final String ESC =
         "window.dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',key:'Escape',bubbles:true}));" +
@@ -76,12 +81,18 @@ public class MainActivity extends Activity {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
 
         vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
         initTts();
 
         web = new WebView(this);
         web.setBackgroundColor(Color.BLACK);
+        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -89,14 +100,20 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setSupportZoom(false);
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
         s.setTextZoom(100);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            s.setOffscreenPreRaster(true);
+        }
 
-        web.addJavascriptInterface(new PhobosBridge(), "PhobosNative");
+        PhobosBridge bridge = new PhobosBridge();
+        web.addJavascriptInterface(bridge, "PhobosNative");
+        web.addJavascriptInterface(bridge, "AndroidBridge");
         web.setWebViewClient(new LocalAssetClient());
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -156,6 +173,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean isAndroidApp() {
+            return true;
+        }
+
+        @JavascriptInterface
         public void speak(final String text) {
             if (!ttsReady || tts == null || text == null || text.trim().isEmpty()) return;
             try {
@@ -164,8 +186,12 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void vibrate(final int ms) {
+            doVibrate(Math.max(10, Math.min(250, ms)), VibrationEffect.DEFAULT_AMPLITUDE);
+        }
+
+        @JavascriptInterface
         public void haptic(final String type) {
-            if (vibrator == null || !vibrator.hasVibrator()) return;
             long ms = 14;
             int amp = 120;
             if ("fire".equals(type)) { ms = 10; amp = 95; }
@@ -176,6 +202,11 @@ public class MainActivity extends Activity {
             else if ("explosion".equals(type)) { ms = 60; amp = 255; }
             else if ("medal".equals(type)) { ms = 38; amp = 190; }
             else if ("pickup".equals(type)) { ms = 16; amp = 120; }
+            doVibrate(ms, amp);
+        }
+
+        private void doVibrate(long ms, int amp) {
+            if (vibrator == null || !vibrator.hasVibrator()) return;
             try {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     vibrator.vibrate(VibrationEffect.createOneShot(ms, amp));
@@ -187,14 +218,24 @@ public class MainActivity extends Activity {
     }
 
     private void enterImmersive() {
-        getWindow().getDecorView().setSystemUiVisibility(
-            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-            | View.SYSTEM_UI_FLAG_FULLSCREEN
-        );
+        View decor = getWindow().getDecorView();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            getWindow().setDecorFitsSystemWindows(false);
+            WindowInsetsController c = getWindow().getInsetsController();
+            if (c != null) {
+                c.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            }
+        } else {
+            decor.setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_FULLSCREEN
+            );
+        }
     }
 
     @Override
@@ -233,6 +274,7 @@ public class MainActivity extends Activity {
             ttsReady = false;
         }
         if (web != null) {
+            web.loadUrl("about:blank");
             web.destroy();
             web = null;
         }
@@ -248,7 +290,13 @@ public class MainActivity extends Activity {
             @Override
             public void onReceiveValue(String value) {
                 if ("\"exit\"".equals(value)) {
-                    finish();
+                    long now = System.currentTimeMillis();
+                    if (now - lastBackPressMs < 2000L) {
+                        finish();
+                    } else {
+                        lastBackPressMs = now;
+                        Toast.makeText(MainActivity.this, "Press Back again to exit", Toast.LENGTH_SHORT).show();
+                    }
                 }
             }
         });
