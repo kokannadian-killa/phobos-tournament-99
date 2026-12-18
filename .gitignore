@@ -1,0 +1,15 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Browser and tooling output
+node_modules/
+dist/
+coverage/
+*.log
+
+# Local environment
+.env
+.env.*

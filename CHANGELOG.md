@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+## [1.0.0] - 2026-12-17
+
+### Added
+
+- Initial repository import of the single-file game.
+- Three playable maps: Phobos Deck '99, Lava Spire, and Facing Catwalks.
+- Solo campaign, two-player split-screen co-op, and two-player split-screen versus.
+- Four difficulty levels with enemy health and damage scaling.
+- Six weapons with primary and alternate fire, including shock combos.
+- Doom-style monsters, UT-style bot opponents, and a Cyber-Baron boss.
+- Procedurally generated textures and sprites.
+- Synthesized breakbeat audio, weapon sounds, and speech-synthesis announcements.
+- Exit portal progression and end-of-match summary.
+- Local storage save and continue.
+- Touch controls and optional tilt-to-aim.
+- Project documentation, contribution guidance, and issue templates.
