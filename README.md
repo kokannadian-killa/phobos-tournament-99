@@ -16,7 +16,11 @@ The entire game ships as `index.html`. There is no build step, package manager, 
 - Exit portal progression: reach the frag target, then enter the portal to clear the map.
 - Save and continue through browser local storage.
 - Touch controls, optional phone tilt-to-aim, and safe-area-aware layout for mobile.
-- Single external dependency: Three.js r128 from cdnjs.
+- UT99 Dash/Dodge, coyote time, jump buffering, strafe-roll tilt, direct hitscan barrel detonation, and circle-strafe flanking AI.
+- Live Corner Radar/Minimap, directional hit indicators, 3D floating damage numbers, Cyber-Baron boss bar, U-Damage Amp timer, and FPS counter.
+- Offline UT99 Mutators (`INSTAGIB`, `LOW GRAV`, `VAMPIRE`, `TURBO`), per-map Best Time/Frags records, and 7 post-match Medals.
+- Persistent Settings panel (FOV, sensitivity, Invert Y, crosshair style, camera shake, quality preset, master volume, haptics, auto-fire) + offline PWA support.
+- Native Android APK (`v2.0.0`) with offline Three.js, native `TextToSpeech` announcer, `VibrationEffect` haptics, predictive back, and zero network permissions.
 
 ## Quick start
 
@@ -43,16 +47,18 @@ Then visit `http://localhost:8080`.
 | Fire | Left mouse or F | Enter or / |
 | Alternate fire | Right mouse or R | . |
 | Jump | Space | Right Shift |
-| Switch weapon | 1 through 6 | Not bound |
+| Switch weapon | 1 through 6 or wheel | N / M |
+| Dash / Dodge | Left Shift or double-tap WASD | — |
+| Toggle Radar | C | — |
 | Pause | P or Escape | P or Escape |
 
-Touch devices get an on-screen joystick plus Fire, Alt, Jump, and Weapon buttons. The Weapon button cycles player one's weapon. Tilt-to-aim is optional and may require motion permission on iOS.
+Touch devices get an on-screen joystick plus Fire, Alt, Jump, Dash, and Weapon (`WPN`) buttons, plus optional Auto-Fire Assist, native haptics, and full Bluetooth/HTML5 gamepad support. Tilt-to-aim is optional and may require motion permission on iOS.
 
 See [docs/CONTROLS.md](docs/CONTROLS.md) for the complete input reference.
 
 ## Android app
 
-A signed Android APK is published on the [Releases](https://github.com/kokannadian-killa/phobos-tournament-99/releases) page as `PhobosTournament99-v1.0.0.apk`.
+A signed Android APK is published on the [Releases](https://github.com/kokannadian-killa/phobos-tournament-99/releases) page as `PhobosTournament99-v2.0.0.apk`.
 It bundles the game and Three.js, so it plays fully offline. Download it on the phone, open it, and allow
 installation from that source if Android asks. Requires Android 7.0 or newer; the game runs in landscape.
 

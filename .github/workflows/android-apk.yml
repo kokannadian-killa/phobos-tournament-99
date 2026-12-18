@@ -1,0 +1,42 @@
+name: Build & Verify Android APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Verify offline web bundle
+        run: |
+          test -f web/index.html
+          test -f web/vendor/three.min.js
+          ! grep -q "cdnjs.cloudflare.com" web/index.html
+
+      - name: Build & verify debug-signed APK
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          BT=$(ls -d "$SDK"/build-tools/34.* "$SDK"/build-tools/35.* 2>/dev/null | sort -V | tail -n 1)
+          JAR=$(ls "$SDK"/platforms/android-34/android.jar "$SDK"/platforms/android-35/android.jar 2>/dev/null | sort -V | tail -n 1)
+          keytool -genkeypair -keystore /tmp/ci-debug.keystore -alias phobos99 \
+            -keyalg RSA -keysize 2048 -validity 365 -storepass ci-pass -keypass ci-pass \
+            -dname "CN=CI, OU=Dev, O=Phobos99, L=Edmonton, ST=AB, C=CA"
+          BUILD_TOOLS="$BT" ANDROID_JAR="$JAR" KEYSTORE=/tmp/ci-debug.keystore KS_PASS=ci-pass \
+            VERSION=ci-debug OUT_DIR=/tmp/apk-out bash android/build-apk.sh
+
+      - name: Upload CI APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhobosTournament99-ci-apk
+          path: /tmp/apk-out/PhobosTournament99-vci-debug.apk

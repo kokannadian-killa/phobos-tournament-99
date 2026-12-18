@@ -1,0 +1,11 @@
+{
+  "name": "PHOBOS TOURNAMENT '99",
+  "short_name": "Phobos '99",
+  "description": "Doom × Unreal Tournament GOTY offline 3D arena FPS with 3 maps, 2P split-screen, mutators, gamepad, and mobile touch controls.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#070506",
+  "theme_color": "#0a0709",
+  "icons": []
+}
