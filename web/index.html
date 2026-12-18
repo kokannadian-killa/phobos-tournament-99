@@ -3407,6 +3407,9 @@
           break;
         case 'room_update':
           this.room = msg.room;
+          if (Number.isInteger(msg.slot) && msg.slot >= 1 && msg.slot <= 2) {
+            this.mySlot = msg.slot;
+          }
           this.syncOpponentProfile();
           this.renderLobbyUI();
           break;
