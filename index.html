@@ -367,7 +367,7 @@
   <div class="touch-actions">
     <button class="t-btn" id="btnJump">JUMP</button>
     <button class="t-btn alt" id="btnAlt">ALT</button>
-    <button class="t-btn" id="btnDodge">DASH</button>
+    <button class="t-btn" id="btnCycleWeapon">WEAPON</button>
     <button class="t-btn fire" id="btnFire">FIRE</button>
   </div>
 </div>
@@ -1527,7 +1527,7 @@
   bt('btnFire', ()=>state.touchFire=true, ()=>state.touchFire=false);
   bt('btnAlt', ()=>state.touchAlt=true, ()=>state.touchAlt=false);
   bt('btnJump', ()=>{ if(state.p1.grounded){state.p1.vy=11.8;state.p1.grounded=false;} });
-  bt('btnDodge', ()=>{ state.p1.vx += Math.cos(state.p1.yaw)*20; });
+  bt('btnCycleWeapon', ()=>{ state.p1.curWeapon = (state.p1.curWeapon + 1) % WEAPONS.length; buildWeaponRack(); updateHud(); });
 
   // UI Buttons
   document.getElementById('mapRow').addEventListener('click', (e) => {

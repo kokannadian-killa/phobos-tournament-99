@@ -64,7 +64,7 @@ Touch controls appear automatically on touch-capable devices or narrow viewports
 | FIRE | Fire |
 | ALT | Alternate fire |
 | JUMP | Jump when grounded |
-| DASH | Horizontal dash impulse |
+| WEAPON | Cycle to the next player one weapon |
 
 Touch input uses a floating joystick knob inside a fixed pad. The joystick returns to center on release.
 

@@ -46,7 +46,7 @@ Then visit `http://localhost:8080`.
 | Switch weapon | 1 through 6 | Not bound |
 | Pause | P or Escape | P or Escape |
 
-Touch devices get an on-screen joystick plus Fire, Alt, Jump, and Dash buttons. Tilt-to-aim is optional and may require motion permission on iOS.
+Touch devices get an on-screen joystick plus Fire, Alt, Jump, and Weapon buttons. The Weapon button cycles player one's weapon. Tilt-to-aim is optional and may require motion permission on iOS.
 
 See [docs/CONTROLS.md](docs/CONTROLS.md) for the complete input reference.
 
