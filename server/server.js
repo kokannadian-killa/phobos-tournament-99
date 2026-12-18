@@ -20,14 +20,23 @@ const HEARTBEAT_MS = 15000;
 const IDLE_ROOM_TTL_MS = 15 * 60 * 1000;
 const RATE_LIMIT_REFILL_PER_SEC = 65;
 const RATE_LIMIT_BURST = 95;
+const PICKUP_LOCK_MS = 20000;
+const HIT_MAX_BY_WEAPON = {
+  0: 138,
+  1: 38,
+  2: 24,
+  3: 70,
+  4: 85,
+  5: 41
+};
 
 const VALID_MODES = new Set(['online_dm', 'online_coop']);
 const VALID_VARIANTS = new Set(['standard', 'bloodmoon', 'hypernight']);
 const VALID_SKINS = new Set(['classic', 'solaris', 'spectre', 'inferno', 'valkyrie']);
 const VALID_PERKS = {
   balanced: { hp: 100, armor: 50, spd: 1.0 },
-  tank:     { hp: 125, armor: 80, spd: 0.91 },
-  runner:   { hp: 85,  armor: 35, spd: 1.14 },
+  tank:     { hp: 125, armor: 80, spd: 0.92 },
+  runner:   { hp: 85,  armor: 35, spd: 1.18 },
   gunner:   { hp: 100, armor: 50, spd: 1.0 }
 };
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -98,10 +107,15 @@ function sendError(client, code, message) {
 
 function getClientIp(req) {
   const fwd = req.headers['x-forwarded-for'];
-  if (typeof fwd === 'string' && fwd.length > 0) {
+  const trustedProxyList = (process.env.TRUSTED_PROXY_IPS || '').split(',').map(v => v.trim()).filter(Boolean);
+  const socketIp = req.socket.remoteAddress || 'unknown';
+  const trustForwardedIp = process.env.TRUST_PROXY === '1' &&
+    trustedProxyList.length > 0 &&
+    trustedProxyList.includes(socketIp);
+  if (trustForwardedIp && typeof fwd === 'string' && fwd.length > 0) {
     return fwd.split(',')[0].trim();
   }
-  return req.socket.remoteAddress || 'unknown';
+  return socketIp;
 }
 
 function consumeRateToken(client) {
@@ -266,6 +280,7 @@ function createRoomFor(hostClient, opts) {
     ready: { 1: false, 2: false },
     rematch: { 1: false, 2: false },
     combat: {},
+    claimedPickups: new Map(),
     createdAt: Date.now(),
     lastActivityAt: Date.now(),
     startedAt: 0
@@ -302,6 +317,19 @@ function leaveCurrentRoom(client, reason) {
     room.hostId = remainingId;
   }
 
+  if (room.slots[2] === remainingId && !room.slots[1]) {
+    const oldCombat = room.combat[2] || null;
+    room.slots[1] = remainingId;
+    room.slots[2] = null;
+    room.ready[1] = room.ready[2];
+    room.ready[2] = false;
+    room.rematch[1] = room.rematch[2];
+    room.rematch[2] = false;
+    room.combat[1] = oldCombat;
+    room.combat[2] = null;
+    room.hostId = remainingId;
+  }
+
   if (wasPlaying) {
     room.status = 'ended';
     if (remaining) {
@@ -320,28 +348,17 @@ function leaveCurrentRoom(client, reason) {
         },
         room: serializeRoom(room)
       });
+      send(remaining, { type: 'room_update', slot: 1, room: serializeRoom(room) });
     }
-    if (room.slots[2] === remainingId && !room.slots[1]) {
-      room.slots[1] = remainingId;
-      room.slots[2] = null;
-      room.ready[1] = false;
-      room.ready[2] = false;
-    }
-    room.status = 'waiting';
+    room.status = 'ended';
   } else {
-    if (room.slots[2] === remainingId && !room.slots[1]) {
-      room.slots[1] = remainingId;
-      room.slots[2] = null;
-      room.ready[1] = false;
-      room.ready[2] = false;
-    }
     if (remaining) {
       send(remaining, {
         type: 'opponent_left',
         reason,
         callsign: client.profile.callsign
       });
-      send(remaining, { type: 'room_update', room: serializeRoom(room) });
+      send(remaining, { type: 'room_update', slot: getSlot(room, remainingId), room: serializeRoom(room) });
     }
   }
 }
@@ -356,8 +373,6 @@ function tryMatchQuickQueue() {
       const cb = clients.get(b.clientId);
       if (!cb || cb.roomCode) { quickQueue.splice(j--, 1); continue; }
       if (a.mode === b.mode) {
-        quickQueue.splice(j, 1);
-        quickQueue.splice(i, 1);
         const room = createRoomFor(ca, {
           mode: a.mode,
           mapIdx: a.mapIdx,
@@ -365,7 +380,14 @@ function tryMatchQuickQueue() {
           fragLimit: 10,
           isPublic: false
         });
-        if (!room) return;
+        if (!room) {
+          quickQueue.splice(j, 1);
+          quickQueue.splice(i, 1);
+          sendError(cb, 'SERVER_FULL', 'Could not allocate a match room. Please try again shortly.');
+          return;
+        }
+        quickQueue.splice(j, 1);
+        quickQueue.splice(i, 1);
         room.slots[2] = cb.id;
         cb.roomCode = room.code;
         room.ready[1] = false;
@@ -451,6 +473,17 @@ function handleMessage(client, msg) {
     if (!/^[A-Z0-9]{4}$/.test(code)) {
       sendError(client, 'INVALID_CODE', 'Room code must be 4 letters/numbers (example: A7K4).');
       return;
+    }
+    if (client.roomCode === code) {
+      const currentRoom = rooms.get(code);
+      if (currentRoom) {
+        const slot = getSlot(currentRoom, client.id);
+        if (slot) {
+          send(client, { type: 'room_joined', slot, room: serializeRoom(currentRoom), matchedVia: 'join' });
+          return;
+        }
+      }
+      client.roomCode = null;
     }
     const room = rooms.get(code);
     if (!room) {
@@ -586,9 +619,13 @@ function handleMessage(client, msg) {
     if (now - atk.lastHitMs < 35) return;
     atk.lastHitMs = now;
 
-    const dmg = Math.round(clamp(msg.dmg, 1, 150, 20));
     const headshot = !!msg.headshot;
-    const weaponId = typeof msg.weaponId === 'string' ? msg.weaponId.slice(0, 16) : 'wpn';
+    const rawWeaponId = Number(msg.weaponId);
+    const weaponId = Number.isInteger(rawWeaponId) && rawWeaponId >= 0 && rawWeaponId <= 5
+      ? String(rawWeaponId)
+      : 'wpn';
+    const weaponMax = HIT_MAX_BY_WEAPON[weaponId] || 150;
+    const dmg = Math.round(clamp(msg.dmg, 1, weaponMax, 20));
 
     const abs = Math.min(vic.armor, dmg * 0.65);
     vic.armor = Math.max(0, Math.round((vic.armor - abs) * 10) / 10);
@@ -648,6 +685,7 @@ function handleMessage(client, msg) {
         vic.hp = perk.hp;
         vic.armor = perk.armor;
         vic.alive = true;
+        vic.lastHitMs = 0;
         vic.x = sp.x; vic.y = sp.y; vic.z = sp.z;
         broadcastRoom(room, {
           type: 'respawn',
@@ -664,6 +702,13 @@ function handleMessage(client, msg) {
     const pType = typeof msg.pickupType === 'string' ? msg.pickupType : '';
     const idx = Math.floor(clamp(msg.pickupIdx, 0, 64, -1));
     const st = room.combat[mySlot];
+    const now = Date.now();
+    if (!room.claimedPickups) room.claimedPickups = new Map();
+    const validTypes = new Set(['medkit', 'mega', 'armor', 'shield']);
+    if (idx < 0 || !validTypes.has(pType)) return;
+    const lockUntil = room.claimedPickups.get(idx) || 0;
+    if (now < lockUntil) return;
+    room.claimedPickups.set(idx, now + PICKUP_LOCK_MS);
     if (st && st.alive) {
       if (pType === 'medkit') st.hp = Math.max(st.hp, Math.min(Math.max(100, st.maxHp), st.hp + 30));
       else if (pType === 'mega') st.hp = Math.min(200, st.hp + 60);
