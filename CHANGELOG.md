@@ -8,6 +8,7 @@ All notable changes to this project are documented here.
 
 - **License:** Replaced the MIT License with an **All Rights Reserved - Proprietary License**, Copyright (c) 2026 Kaine Mathew Couture. The bundled Three.js r128 MIT attribution and the trademark disclaimer are kept.
 - **Documentation:** Added a detailed README.md and a plain-text README.txt for v2.1.0, updated DISCLAIMER.md to the proprietary license, and updated android/README.md for v2.1.0 (VIBRATE permission only, offline native TextToSpeech and haptics bridge, PhobosTournament99-v2.1.0.apk).
+- **`.gitignore`:** Hardened to ignore OS and editor junk, `.env` and secret files, signing keys and keystores (`signing/`, `*.keystore`, `*.jks`, `*.p12`, `*.pem`, `*.key`, password files), Android/Gradle build intermediates and outputs (`android/apkbuild/`, `.gradle/`, `*.apk`, `*.aab`, `*.idsig`), `releases/`, `originals/`, and logs/temp files.
 
 ## [2.1.0] - 2026-12-17
 
