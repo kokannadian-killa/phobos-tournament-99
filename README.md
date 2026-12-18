@@ -1,13 +1,13 @@
 # PHOBOS TOURNAMENT '99
 
-**Version 2.2.0 - 2028-Ready Edition (5 Maps, 3 Arena Variants, Fighter Customization)**
+**Version 2.3.0 - 2028-Ready Edition (Hosted Online Multiplayer, Matchmaking, 5 Maps, Fighter Customization)**
 
 Copyright (c) 2026 Kaine Mathew Couture. All Rights Reserved. Proprietary license; see [LICENSE](LICENSE).
 
 A single-file browser arena shooter that blends Doom-style monsters with Unreal Tournament '99 presentation. Five textured maps, three atmospheric arena variants, local two-player split-screen, six weapons, fighter customization (callsigns, skins, colors, class perks, starting weapons), UT99 mutators, procedural audio, and a save system, all in one HTML file, plus a signed, fully offline Android APK.
 
 - **Repository:** https://github.com/kokannadian-killa/phobos-tournament-99
-- **Latest release:** [v2.2.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.2.0) (`PhobosTournament99-v2.2.0.apk`)
+- **Latest release:** [v2.3.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.3.0) (`PhobosTournament99-v2.3.0.apk`)
 - **Android package:** `com.kokannadian.phobos99` (Android 7.0 / API 24 and newer)
 
 <p align="center"><img src="docs/screenshots/screenshot-title.png" alt="Title screen with map, arena variant, mode, difficulty, gore, and mutator selectors" width="720"></p>
@@ -40,6 +40,13 @@ A single-file browser arena shooter that blends Doom-style monsters with Unreal 
 Phobos Tournament '99 is an arena FPS played in first person. In solo and co-op you fight waves of Doom-inspired monsters and UT-style bots until you reach the map's frag target; the exit portal then unlocks and you step through it to clear the map. In 2P versus, two players fight each other on a split screen and the first to 10 frags wins.
 
 The whole game is plain HTML, CSS, and JavaScript with Three.js for WebGL rendering. There is no build step, package manager, or asset pipeline for the game itself. The Android app wraps the offline copy of the game in `web/` inside a native full-screen WebView.
+
+## v2.3.0 highlights — Online Multiplayer & Matchmaking
+
+- **Online Arena (`🌐 ONLINE MULTIPLAYER` on the title screen):** Quick Match queue, Create Room (public or private 4-character room codes), Join by Code, live Room Browser, configurable server address (saved in `localStorage`), live RTT ping display, fighter customization profiles in the lobby, Ready-up, and Rematch.
+- **Modes:** Server-authoritative **Online 1v1 Deathmatch** (synced movement, shots, HP/shield, kills, respawns, and frag limit) and host-relayed **Online 2P Co-Op vs Monsters**.
+- **Self-Hostable Server (`server/`):** Minimal Node.js + WebSocket server with `/health`, `/api/rooms`, `Dockerfile`, and deployment docs in [`server/README.md`](server/README.md).
+- **Offline First:** All 1P Campaign and 2P local split-screen modes still run 100% offline with zero network required.
 
 ## v2.2.0 highlights
 

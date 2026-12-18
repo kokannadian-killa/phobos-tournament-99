@@ -10,6 +10,26 @@ All notable changes to this project are documented here.
 - **Documentation:** Added a detailed README.md and a plain-text README.txt for v2.1.0, updated DISCLAIMER.md to the proprietary license, and updated android/README.md for v2.1.0 (VIBRATE permission only, offline native TextToSpeech and haptics bridge, PhobosTournament99-v2.1.0.apk).
 - **`.gitignore`:** Hardened to ignore OS and editor junk, `.env` and secret files, signing keys and keystores (`signing/`, `*.keystore`, `*.jks`, `*.p12`, `*.pem`, `*.key`, password files), Android/Gradle build intermediates and outputs (`android/apkbuild/`, `.gradle/`, `*.apk`, `*.aab`, `*.idsig`), `releases/`, `originals/`, and logs/temp files.
 
+## [2.3.0] - 2026-12-17
+
+### Added
+
+- **Hosted Online Multiplayer & Matchmaking UI** (`🌐 ONLINE MULTIPLAYER` on the title screen):
+  - **Quick Match** queue for `1v1 Deathmatch` and `2P Co-Op vs Monsters`.
+  - **Create Room** (public or private) with short 4-character room codes (e.g. `A7K4`), selectable map (1–5), arena variant, and frag limit (5/10/15).
+  - **Join by Code** and live **Room Browser** with one-click join and refresh.
+  - **Configurable Server Address** saved in `localStorage`, live connection status + RTT ping indicator (`ms`), and clear error banners when a server is unreachable or a room code is invalid.
+  - **Online Lobby** showing both fighters' customized callsigns, armor skins, accent colors, perks, Ready-up status, and copyable room code.
+  - **Real-Time Online Gameplay**: fullscreen 1st-person view with interpolated remote opponent avatar + floating callsign nameplate, synced shots/beams/projectiles, server-authoritative HP/shield/damage/kills/respawns/win detection in 1v1 DM, host-relayed enemy sync in 2P Co-Op, live HUD score & ping pill, Rematch voting, and clean disconnect handling.
+- **Self-Hostable Matchmaking & Relay Server** (`server/`):
+  - Lightweight Node.js + `ws` server (`server/server.js`) with `GET /health` and `GET /api/rooms`, heartbeat timeouts, payload caps, input sanitization, and per-client rate limiting.
+  - Production `server/Dockerfile` and `server/README.md` with deployment guides for Render, Railway, Fly.io, Docker, and self-hosting behind Caddy/Nginx.
+
+### Changed
+
+- **Android wrapper (`v2.3.0`, `versionCode` 5):** Added `INTERNET` and `ACCESS_NETWORK_STATE` permissions alongside `VIBRATE`, added `network_security_config.xml` enforcing TLS (`wss://` / `https://`) by default while permitting loopback (`localhost` / `127.0.0.1`) for local testing, allowed non-asset server traffic in `LocalAssetClient`, and wired the Android Back button to close the Online Arena modal.
+- **Service Worker:** Bumped cache version to `phobos99-v2.3.0`. All offline single-player and local 2P split-screen modes remain 100% functional without a network connection.
+
 ## [2.2.0] - 2026-12-17
 
 ### Added

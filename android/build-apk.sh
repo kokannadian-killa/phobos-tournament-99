@@ -12,7 +12,7 @@ BT="${BUILD_TOOLS:-$TOOLS/android-14}"
 ANDROID_JAR="${ANDROID_JAR:-$TOOLS/android-34/android.jar}"
 KEYSTORE="${KEYSTORE:-$ROOT/signing/phobos99-release.keystore}"
 KS_ALIAS="${KS_ALIAS:-phobos99}"
-VERSION="${VERSION:-2.0.0}"
+VERSION="${VERSION:-2.3.0}"
 OUT_DIR="${OUT_DIR:-$ROOT/releases}"
 OUT="$OUT_DIR/PhobosTournament99-v${VERSION}.apk"
 

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0a0709">
 <link rel="icon" href="data:,">
 <link rel="manifest" href="manifest.webmanifest">
-<title>PHOBOS TOURNAMENT '99 — 2028 Edition • 5 Maps • 3 Variants • 2P Split-Screen • Mutators</title>
+<title>PHOBOS TOURNAMENT '99 — v2.3.0 • Online Multiplayer • 5 Maps • 2P Split-Screen</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -386,6 +386,94 @@
   }
   #profileSummary { font-size: 10px; color: #9cc8e8; font-weight: 700; letter-spacing: 0.5px; margin: 2px 0 4px; }
 
+  /* v2.3.0 Online Multiplayer & Matchmaking UI */
+  #btnOnline {
+    background: linear-gradient(135deg, rgba(0,229,255,0.22), rgba(0,115,180,0.42));
+    color: #9bf3ff; border: 1.5px solid rgba(0,229,255,0.75); border-radius: 7px;
+    padding: 9px 15px; font-weight: 900; font-size: 13px; letter-spacing: 1px;
+    cursor: pointer; text-transform: uppercase; box-shadow: 0 0 14px rgba(0,229,255,0.25);
+  }
+  #btnOnline:hover { background: linear-gradient(135deg, rgba(0,229,255,0.38), rgba(0,145,215,0.6)); color: #fff; }
+  #onlineModal .modal-card { max-width: 720px; width: 95%; text-align: left; }
+  .online-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .online-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #b8c6d8;
+  }
+  .online-pill.ok { background: rgba(0,255,136,0.12); border-color: rgba(0,255,136,0.5); color: #5dffb0; }
+  .online-pill.wait { background: rgba(255,190,60,0.14); border-color: rgba(255,190,60,0.5); color: #ffd066; }
+  .online-pill.err { background: rgba(255,60,60,0.15); border-color: rgba(255,80,80,0.55); color: #ff8080; }
+  .online-server-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .online-input {
+    flex: 1; min-width: 190px; background: rgba(0,0,0,0.55); border: 1px solid rgba(0,229,255,0.45);
+    border-radius: 6px; padding: 7px 10px; color: #fff; font-weight: 700; font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; pointer-events: auto;
+  }
+  .online-err {
+    background: rgba(190,25,25,0.22); border: 1px solid rgba(255,90,90,0.6); color: #ffb3b3;
+    border-radius: 6px; padding: 7px 10px; font-size: 12px; font-weight: 700; margin-bottom: 8px;
+  }
+  .online-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .online-tab {
+    flex: 1; min-width: 110px; padding: 8px 10px; border-radius: 6px; cursor: pointer;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);
+    color: #c8d6e5; font-weight: 800; font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase;
+  }
+  .online-tab.selected { background: rgba(0,229,255,0.22); border-color: #00e5ff; color: #fff; }
+  .online-panel { background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 12px; }
+  .online-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .online-select {
+    background: rgba(10,14,22,0.9); border: 1px solid rgba(0,229,255,0.45); border-radius: 5px;
+    color: #fff; padding: 6px 8px; font-size: 12px; font-weight: 700; pointer-events: auto;
+  }
+  .code-input {
+    width: 140px; text-align: center; font-size: 22px; font-weight: 900; letter-spacing: 6px;
+    text-transform: uppercase; background: rgba(0,0,0,0.65); border: 2px solid #00e5ff;
+    border-radius: 7px; color: #00e5ff; padding: 6px 10px; pointer-events: auto;
+  }
+  .room-list { max-height: 190px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .room-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 6px; padding: 7px 10px; font-size: 12px;
+  }
+  .room-code-tag { font-family: monospace; font-weight: 900; color: #00e5ff; font-size: 14px; letter-spacing: 2px; }
+  .lobby-code-box {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: rgba(0,229,255,0.1); border: 1.5px solid rgba(0,229,255,0.55); border-radius: 8px;
+    padding: 8px 12px; margin-bottom: 10px;
+  }
+  .lobby-code-val { font-family: monospace; font-size: 26px; font-weight: 900; letter-spacing: 6px; color: #00e5ff; }
+  .lobby-players { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .lobby-card {
+    background: rgba(0,0,0,0.48); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 8px;
+    padding: 10px; display: flex; align-items: center; gap: 10px; min-height: 82px;
+  }
+  .lobby-card img { width: 54px; height: 54px; object-fit: contain; background: rgba(255,255,255,0.04); border-radius: 6px; }
+  .lobby-ready-tag {
+    display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 4px;
+    font-size: 10px; font-weight: 900; letter-spacing: 0.8px;
+    background: rgba(255,255,255,0.1); color: #b8c6d8;
+  }
+  .lobby-ready-tag.ready { background: rgba(0,255,136,0.22); color: #5dffb0; border: 1px solid rgba(0,255,136,0.55); }
+  #onlineHudPill {
+    position: fixed; top: 76px; left: 14px; z-index: 16;
+    background: rgba(6,12,20,0.82); border: 1.5px solid rgba(0,229,255,0.65); border-radius: 999px;
+    padding: 4px 14px; font-size: 11px; font-weight: 900; letter-spacing: 0.8px; color: #d8f8ff;
+    display: flex; align-items: center; gap: 10px; pointer-events: none;
+    box-shadow: 0 0 16px rgba(0,229,255,0.22);
+  }
+  #onlineHudPill.hidden { display: none !important; }
+  @media (orientation: landscape) and (max-height: 540px) {
+    #onlineModal .modal-card { max-height: 95vh; overflow-y: auto; padding: 8px 12px; }
+    #onlineModal .title-main { font-size: 22px !important; margin-bottom: 2px !important; }
+    .lobby-card { padding: 6px 8px; min-height: 62px; }
+    .lobby-card img { width: 42px; height: 42px; }
+    .lobby-code-val { font-size: 20px; }
+    .room-list { max-height: 110px; }
+  }
+
 </style>
 </head>
 <body>
@@ -433,6 +521,7 @@
   <button class="mini-btn" id="btnPause" title="Pause (P)">PAUSE</button>
 </div>
 
+<div id="onlineHudPill" class="hidden"><span id="onlineHudMode">ONLINE 1v1</span><span>•</span><span id="onlineHudScore">YOU 0 : 0 RIVAL</span><span>•</span><span id="onlineHudPing">-- ms</span><span>•</span><span id="onlineHudCode">----</span></div>
 <div id="mutatorBadges"></div>
 <div id="portalBanner">EXIT PORTAL UNLOCKED — ENTER THE GREEN GATE!</div>
 <div id="powerupBadge">⚡ U-DAMAGE AMP ×2 — <span id="ampTime">15</span>s</div>
@@ -543,7 +632,7 @@
       <button class="opt-btn mut-btn" data-mut="turbo" title="1.35× Speed & Fire Rate">TURBO</button>
     </div>
 
-    <div id="profileBtnRow"><button class="play-btn" id="btnStart">ENTER ARENA</button><button type="button" id="btnCustomize">⚙ CUSTOMIZE FIGHTERS</button></div>
+    <div id="profileBtnRow"><button class="play-btn" id="btnStart">ENTER ARENA</button><button type="button" id="btnOnline">🌐 ONLINE MULTIPLAYER</button><button type="button" id="btnCustomize">⚙ CUSTOMIZE FIGHTERS</button></div>
     <div id="profileSummary"></div>
     <button class="load-btn hidden" id="btnLoadSave">CONTINUE SAVED GAME</button>
 
@@ -600,7 +689,9 @@
       <div class="stat-box"><div class="sv" id="statMap">1/5</div><div class="sl">MAP</div></div>
       <div class="stat-box"><div class="sv" id="statTime">0:00</div><div class="sl">TIME</div></div>
     </div>
-    <button class="play-btn" id="btnNextAction">NEXT MAP</button><br>
+    <div id="rematchStatus" style="font-size:12px;color:#00e5ff;font-weight:800;margin-bottom:6px;min-height:16px;"></div>
+    <button class="play-btn" id="btnNextAction">NEXT MAP</button>
+    <button class="load-btn hidden" id="btnRematch" style="margin-left:8px;">REMATCH</button><br>
     <button class="opt-btn" id="btnEndMenu" style="margin-top:8px;padding:8px 18px;">MAIN MENU</button>
   </div>
 </div>
@@ -642,6 +733,140 @@
       <button type="button" class="play-btn" id="btnSaveProfile" style="font-size:16px;padding:8px 22px;">SAVE &amp; CLOSE</button>
       <button type="button" class="opt-btn" id="btnResetProfile" style="padding:8px 16px;">RESET DEFAULTS</button>
       <button type="button" class="opt-btn" id="btnCancelProfile" style="padding:8px 16px;">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Online Multiplayer & Matchmaking Modal (v2.3.0) -->
+<div class="modal-backdrop hidden" id="onlineModal" style="z-index:36;">
+  <div class="modal-card">
+    <div class="online-head">
+      <div>
+        <div class="title-super">HOSTED ONLINE MULTIPLAYER &amp; MATCHMAKING</div>
+        <div class="title-main" style="font-size:30px;margin-bottom:0;">ONLINE ARENA</div>
+      </div>
+      <div class="online-pill" id="onlineStatusPill">● OFFLINE</div>
+    </div>
+
+    <div class="online-server-row">
+      <label for="onlineServerUrl" style="font-size:11px;font-weight:800;color:#9cc8e8;letter-spacing:0.6px;">SERVER:</label>
+      <input class="online-input" id="onlineServerUrl" type="text" placeholder="wss://your-server.example.com or ws://127.0.0.1:8787">
+      <button type="button" class="opt-btn" id="btnOnlineConnect" style="padding:7px 14px;">CONNECT</button>
+    </div>
+    <div class="online-err hidden" id="onlineError"></div>
+
+    <!-- Pre-room menu view -->
+    <div id="onlineMenuView">
+      <div class="online-tabs" id="onlineTabs">
+        <button type="button" class="online-tab selected" data-otab="quick">⚡ Quick Match</button>
+        <button type="button" class="online-tab" data-otab="create">➕ Create Room</button>
+        <button type="button" class="online-tab" data-otab="join">🔑 Join Code</button>
+        <button type="button" class="online-tab" data-otab="browse">📋 Room Browser</button>
+      </div>
+
+      <div class="online-panel" id="otabQuick">
+        <div class="online-row">
+          <span style="font-size:12px;font-weight:800;color:#b8c6d8;">MODE:</span>
+          <button type="button" class="opt-btn selected" id="qmModeDm" data-qmmode="online_dm">1v1 Deathmatch</button>
+          <button type="button" class="opt-btn" id="qmModeCoop" data-qmmode="online_coop">2P Co-Op vs Monsters</button>
+        </div>
+        <div style="font-size:12px;color:#9fb6cc;margin-bottom:10px;">Instantly pairs you with the next available fighter using your customized callsign, skin, and perk.</div>
+        <div class="online-row">
+          <button type="button" class="play-btn" id="btnQuickMatch" style="font-size:16px;padding:9px 22px;">⚡ FIND MATCH</button>
+          <button type="button" class="opt-btn hidden" id="btnCancelQueue" style="padding:8px 16px;">CANCEL SEARCH</button>
+          <span id="queueStatusTxt" style="font-size:12px;font-weight:800;color:#ffd066;"></span>
+        </div>
+      </div>
+
+      <div class="online-panel hidden" id="otabCreate">
+        <div class="online-row">
+          <label style="font-size:11px;font-weight:800;color:#9cc8e8;">MODE
+            <select class="online-select" id="crMode">
+              <option value="online_dm">1v1 Deathmatch</option>
+              <option value="online_coop">2P Co-Op vs Monsters</option>
+            </select>
+          </label>
+          <label style="font-size:11px;font-weight:800;color:#9cc8e8;">MAP
+            <select class="online-select" id="crMap">
+              <option value="0">1. Phobos Deck</option>
+              <option value="1">2. Lava Spire</option>
+              <option value="2">3. Facing Catwalks</option>
+              <option value="3">4. Toxic Foundry</option>
+              <option value="4">5. Astral Citadel</option>
+            </select>
+          </label>
+          <label style="font-size:11px;font-weight:800;color:#9cc8e8;">VARIANT
+            <select class="online-select" id="crVariant">
+              <option value="standard">Standard</option>
+              <option value="bloodmoon">Blood Moon</option>
+              <option value="hypernight">Hyper Night</option>
+            </select>
+          </label>
+          <label style="font-size:11px;font-weight:800;color:#9cc8e8;">FRAGS
+            <select class="online-select" id="crFrags">
+              <option value="5">First to 5</option>
+              <option value="10" selected>First to 10</option>
+              <option value="15">First to 15</option>
+            </select>
+          </label>
+          <label style="font-size:11px;font-weight:800;color:#9cc8e8;">VISIBILITY
+            <select class="online-select" id="crPublic">
+              <option value="public">Public (Browser + Code)</option>
+              <option value="private">Private (Code Only)</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="play-btn" id="btnCreateRoom" style="font-size:16px;padding:9px 22px;">CREATE ROOM</button>
+      </div>
+
+      <div class="online-panel hidden" id="otabJoin">
+        <div style="font-size:12px;color:#9fb6cc;margin-bottom:8px;">Enter the 4-character room code shared by the host:</div>
+        <div class="online-row">
+          <input class="code-input" id="joinCodeInput" type="text" maxlength="4" placeholder="A7K4" autocomplete="off">
+          <button type="button" class="play-btn" id="btnJoinCode" style="font-size:16px;padding:9px 22px;">JOIN ROOM</button>
+        </div>
+      </div>
+
+      <div class="online-panel hidden" id="otabBrowse">
+        <div class="online-row" style="justify-content:space-between;">
+          <span style="font-size:12px;color:#9fb6cc;" id="browserSummary">Open public rooms waiting for a challenger:</span>
+          <button type="button" class="opt-btn" id="btnRefreshRooms" style="padding:5px 12px;">↻ REFRESH</button>
+        </div>
+        <div class="room-list" id="roomBrowserList">
+          <div style="font-size:12px;color:#7f96ad;padding:10px 0;">Connect to a server to browse public rooms.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active lobby view -->
+    <div id="onlineLobbyView" class="hidden">
+      <div class="lobby-code-box">
+        <div>
+          <div style="font-size:10px;font-weight:800;letter-spacing:1px;color:#9cc8e8;">SHARE THIS ROOM CODE</div>
+          <div class="lobby-code-val" id="lobbyCodeVal">----</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span id="lobbyMetaTxt" style="font-size:12px;font-weight:800;color:#fff;">1v1 Deathmatch • Phobos Deck</span>
+          <button type="button" class="opt-btn" id="btnCopyCode" style="padding:6px 12px;">COPY CODE</button>
+        </div>
+      </div>
+
+      <div class="lobby-players">
+        <div class="lobby-card" id="lobbyCard1"></div>
+        <div class="lobby-card" id="lobbyCard2"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="play-btn" id="btnLobbyReady" style="font-size:16px;padding:9px 24px;">READY UP</button>
+        <button type="button" class="opt-btn" id="btnLobbyLeave" style="padding:8px 18px;">LEAVE ROOM</button>
+      </div>
+      <div id="lobbyHintTxt" style="text-align:center;font-size:11px;color:#9fb6cc;margin-top:6px;">Match begins automatically when both fighters click READY UP.</div>
+    </div>
+
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <span style="font-size:11px;color:#7f96ad;">Playing as: <b id="onlineSelfSummary" style="color:#00e5ff;">DOOMSLAYER</b> (change in Customize Fighters)</span>
+      <button type="button" class="opt-btn" id="btnCloseOnline" style="padding:7px 16px;">CLOSE</button>
     </div>
   </div>
 </div>
@@ -1136,6 +1361,21 @@
   // Player 2 visible cyber-gladiator avatar in 3D space (so P1 can see P2!)
   const p2Avatar = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprBotXan, transparent: true }));
   p2Avatar.scale.set(2.8, 3.3, 1); p2Avatar.visible = false; scene.add(p2Avatar);
+  const oppNameCanvas = document.createElement('canvas'); oppNameCanvas.width = 256; oppNameCanvas.height = 64;
+  const oppNameTex = new THREE.CanvasTexture(oppNameCanvas);
+  const oppNameSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: oppNameTex, transparent: true, depthTest: false }));
+  oppNameSprite.scale.set(3.2, 0.8, 1); oppNameSprite.visible = false; scene.add(oppNameSprite);
+  function updateOppNameplate(name, color) {
+    const ctx = oppNameCanvas.getContext('2d');
+    ctx.clearRect(0, 0, 256, 64);
+    ctx.fillStyle = 'rgba(5,10,18,0.78)';
+    ctx.fillRect(14, 12, 228, 40);
+    ctx.strokeStyle = color || '#00e5ff'; ctx.lineWidth = 3;
+    ctx.strokeRect(14, 12, 228, 40);
+    ctx.font = '900 22px Impact, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff'; ctx.fillText((name || 'RIVAL').slice(0, 16), 128, 33);
+    oppNameTex.needsUpdate = true;
+  }
   const p1Avatar = new THREE.Sprite(new THREE.SpriteMaterial({ map: sprBotBlue, transparent: true }));
   p1Avatar.scale.set(2.8, 3.3, 1); p1Avatar.visible = false; scene.add(p1Avatar);
 
@@ -1638,19 +1878,42 @@
     const w = WEAPONS[state.p1.curWeapon];
     elAmmo.textContent = w.inf ? '∞' : state.p1.ammo[w.ammoKey];
     elAmmoLbl.textContent = w.short;
-    const target = state.mode === 'dm' ? 10 : m.targetFrags;
-    elScoreVal.textContent = state.mode === 'dm' ? `P1 ${state.p1.frags} : P2 ${state.p2.frags}` : `${state.frags} / ${target}`;
-    elWaveLbl.textContent = `WAVE ${state.wave} • STREAK ${state.streak}`;
+    const isOnline = isOnlineMode();
+    const isSplit2P = state.mode === 'coop' || state.mode === 'dm';
+    const target = state.mode === 'dm' ? 10 : (state.mode === 'online_dm' ? (OnlineNet.room ? OnlineNet.room.fragLimit : 10) : m.targetFrags);
+    if (state.mode === 'online_dm') {
+      elScoreVal.textContent = `YOU ${state.p1.frags} : ${state.p2.frags} ${OnlineNet.oppName}`;
+      elWaveLbl.textContent = `ONLINE 1v1 • FIRST TO ${target}`;
+    } else if (state.mode === 'dm') {
+      elScoreVal.textContent = `P1 ${state.p1.frags} : P2 ${state.p2.frags}`;
+      elWaveLbl.textContent = `WAVE ${state.wave} • STREAK ${state.streak}`;
+    } else {
+      elScoreVal.textContent = `${state.frags} / ${target}`;
+      elWaveLbl.textContent = isOnline ? `ONLINE CO-OP • WAVE ${state.wave}` : `WAVE ${state.wave} • STREAK ${state.streak}`;
+    }
     document.getElementById('p2Hp').textContent = Math.max(0, Math.ceil(state.p2.hp));
     document.getElementById('p2Armor').textContent = Math.max(0, Math.ceil(state.p2.armor));
     document.getElementById('p2Frags').textContent = state.p2.frags;
-    const is2P = state.mode !== 'solo';
-    document.getElementById('p2Hud').style.display = is2P ? 'block' : 'none';
-    document.getElementById('splitDivider').style.display = is2P ? 'block' : 'none';
-    document.getElementById('crosshair2').style.display = is2P ? 'block' : 'none';
-    document.getElementById('crosshair').style.left = is2P ? '25%' : '50%';
-    document.getElementById('hitMarker').style.left = is2P ? '25%' : '50%';
-    elPortalBanner.style.display = (exitPortalObj && exitPortalObj.unlocked && state.mode !== 'dm') ? 'block' : 'none';
+    document.getElementById('p2Hud').style.display = isSplit2P ? 'block' : 'none';
+    document.getElementById('splitDivider').style.display = isSplit2P ? 'block' : 'none';
+    document.getElementById('crosshair2').style.display = isSplit2P ? 'block' : 'none';
+    document.getElementById('crosshair').style.left = isSplit2P ? '25%' : '50%';
+    document.getElementById('hitMarker').style.left = isSplit2P ? '25%' : '50%';
+    elPortalBanner.style.display = (exitPortalObj && exitPortalObj.unlocked && state.mode !== 'dm' && state.mode !== 'online_dm') ? 'block' : 'none';
+    const ohp = document.getElementById('onlineHudPill');
+    if (ohp) {
+      if (isOnline && state.phase === 'playing') {
+        ohp.classList.remove('hidden');
+        document.getElementById('onlineHudMode').textContent = state.mode === 'online_dm' ? 'ONLINE 1v1' : 'ONLINE CO-OP';
+        document.getElementById('onlineHudScore').textContent = state.mode === 'online_dm'
+          ? `YOU ${state.p1.frags} : ${state.p2.frags} ${OnlineNet.oppName}`
+          : `FRAGS ${state.frags}/${target}`;
+        document.getElementById('onlineHudPing').textContent = OnlineNet.rttMs !== null ? `${OnlineNet.rttMs} ms` : '-- ms';
+        document.getElementById('onlineHudCode').textContent = OnlineNet.room ? OnlineNet.room.code : '----';
+      } else {
+        ohp.classList.add('hidden');
+      }
+    }
     const p2w = document.getElementById('p2Wpn'); if (p2w) p2w.textContent = WEAPONS[state.p2.curWeapon].short;
     const ampBadge = document.getElementById('powerupBadge');
     if (ampBadge) {
@@ -1670,7 +1933,7 @@
   }
 
   function checkPortalUnlock() {
-    if (!exitPortalObj || exitPortalObj.unlocked || state.mode === 'dm') return;
+    if (!exitPortalObj || exitPortalObj.unlocked || state.mode === 'dm' || state.mode === 'online_dm') return;
     if (state.frags >= MAPS[state.mapIdx].targetFrags) {
       exitPortalObj.unlocked = true;
       exitPortalObj.frame.material.color.setHex(0x00ff88);
@@ -1702,7 +1965,7 @@
     const w = overlayCanvas.width, h = overlayCanvas.height;
     oCtx.clearRect(0, 0, w, h);
     if (state.phase === 'title') return;
-    const is2P = state.mode !== 'solo';
+    const is2P = state.mode === 'coop' || state.mode === 'dm';
     const drawFor = (p, centerX, scaleMult) => {
       const scale = (Math.min(w, h) / 620) * scaleMult;
       const cx = centerX + Math.cos(p.bobPhase) * 8 * scale;
@@ -1961,6 +2224,13 @@
 
   function damageEnemy(e, dmg, hs, knock, attacker) {
     if (!e.alive) return;
+    if (state.mode === 'online_coop' && OnlineNet.mySlot === 2 && typeof e.netIdx === 'number') {
+      OnlineNet.sendCoopHit(e.netIdx, dmg, !!hs);
+      hitMark(hs);
+      e.hitFlash = 0.12;
+      spawnFloatText(e.x, e.y + e.height + 0.5, e.z, `-${Math.round(dmg)}`, hs ? '#ffdd33' : '#00e5ff', 14);
+      return;
+    }
     const dealt = mutators.instagib ? Math.max(999, e.hp) : Math.round(dmg * (state.ampTimer > 0 ? 2 : 1));
     if (mutators.vampire && attacker && attacker.hp > 0) { attacker.hp = Math.min(150, attacker.hp + Math.max(2, Math.round(dealt * 0.25))); }
     Haptics.pulse(hs ? 'crit' : 'hit');
@@ -2022,6 +2292,13 @@
       [state.p1, state.p2].forEach(tp => {
         if (ownerP && tp.idx !== ownerP.idx && Math.hypot(tp.px-x, tp.py-y, tp.pz-z) < radius) damagePlayer(tp, Math.round(maxDmg*0.35));
       });
+    } else if (state.mode === 'online_dm' && ownerP && ownerP.idx === 1) {
+      const dOpp = Math.hypot(state.p2.px - x, state.p2.py - y, state.p2.pz - z);
+      if (dOpp < radius) {
+        const splashDmg = Math.max(8, Math.round(maxDmg * 0.45 * (1 - dOpp / radius)));
+        OnlineNet.sendHit(splashDmg, WEAPONS[state.p1.curWeapon].id, false);
+        hitMark(false);
+      }
     }
   }
 
@@ -2037,6 +2314,9 @@
 
     const fwd = new THREE.Vector3(0,0,-1).applyEuler(cam.rotation).normalize();
     const muzzle = cam.position.clone().addScaledVector(fwd, 1.1); muzzle.y -= 0.16;
+    if (isOnlineMode() && p.idx === 1) {
+      OnlineNet.sendShot(p.curWeapon, alt, muzzle, fwd, w.id === 'shock' && !alt);
+    }
 
     const rayHit = (dmg, isShock, spread = 0) => {
       const d = fwd.clone();
@@ -2056,13 +2336,27 @@
           }
         }
       }
-      // PvP hit in 2P Deathmatch
-      if (state.mode === 'dm') {
+      // PvP hit in 2P Deathmatch (local split-screen or online)
+      if (state.mode === 'dm' || (state.mode === 'online_dm' && p.idx === 1)) {
         const opp = p.idx === 1 ? state.p2 : state.p1;
         const toO = new THREE.Vector3(opp.px-muzzle.x, opp.py-muzzle.y, opp.pz-muzzle.z);
         const prj = toO.dot(d);
-        if (prj > 0 && prj < 95 && muzzle.clone().addScaledVector(d, prj).distanceTo(new THREE.Vector3(opp.px, opp.py, opp.pz)) < 1.35) {
-          damagePlayer(opp, dmg); hitMark(false); if (isShock) spawnBeam(muzzle, new THREE.Vector3(opp.px,opp.py,opp.pz), 0xc855ff, 0.14); return;
+        if (prj > 0 && prj < 105) {
+          const cl = muzzle.clone().addScaledVector(d, prj);
+          const distOpp = Math.hypot(cl.x - opp.px, cl.z - opp.pz);
+          if (distOpp < 1.55 && cl.y >= opp.py - 1.8 && cl.y <= opp.py + 1.8) {
+            const isHs = cl.y >= opp.py + 0.55;
+            const dealt = Math.round(isHs ? dmg * 1.45 : dmg);
+            if (state.mode === 'online_dm') {
+              OnlineNet.sendHit(dealt, w.id, isHs);
+              hitMark(isHs);
+              spawnFloatText(opp.px, opp.py + 1.9, opp.pz, (isHs ? 'HEADSHOT -' : '-') + dealt, isHs ? '#ffdd33' : '#00e5ff', 15);
+            } else {
+              damagePlayer(opp, dealt); hitMark(isHs);
+            }
+            if (isShock) spawnBeam(muzzle, new THREE.Vector3(opp.px, opp.py, opp.pz), 0xc855ff, 0.14);
+            return;
+          }
         }
       }
       let bestE = null, bestD = 120, bestH = false;
@@ -2183,7 +2477,7 @@
     }
 
     // Check Exit Portal Completion!
-    if (exitPortalObj && exitPortalObj.unlocked && state.mode !== 'dm') {
+    if (exitPortalObj && exitPortalObj.unlocked && state.mode !== 'dm' && state.mode !== 'online_dm') {
       if (Math.hypot(p.px - exitPortalObj.x, p.pz - exitPortalObj.z) < 2.8 && Math.abs((p.py-1.7) - exitPortalObj.y) < 3.5) {
         AudioSys.playPickup('portal');
         if (state.mapIdx < MAPS.length - 1) endMatch('map_clear', `MAP ${state.mapIdx+1} CLEARED!`);
@@ -2303,7 +2597,7 @@
 
   // ==================== INPUT LISTENERS ====================
   window.addEventListener('keydown', (e) => {
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return; // let the callsign field receive Space/keys
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return; // let form fields receive keys
     if (['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
     state.keys[e.code] = true;
     if (e.code === 'KeyP' || e.code === 'Escape') {
@@ -2325,15 +2619,15 @@
         state.lastTap[e.code] = tNow;
       }
       if (e.code === 'KeyC') { settings.radar = !settings.radar; saveJSON(SETTINGS_KEY, settings); syncSettingsUI(); }
-      if (e.code === 'KeyN' && state.mode !== 'solo') cycleP2Weapon(-1);
-      if (e.code === 'KeyM' && state.mode !== 'solo') cycleP2Weapon(1);
+      if (e.code === 'KeyN' && (state.mode === 'coop' || state.mode === 'dm')) cycleP2Weapon(-1);
+      if (e.code === 'KeyM' && (state.mode === 'coop' || state.mode === 'dm')) cycleP2Weapon(1);
     }
   });
   window.addEventListener('keyup', (e) => { state.keys[e.code] = false; });
   document.addEventListener('pointerlockchange', () => { state.pointerLocked = document.pointerLockElement === gameCanvas; });
   gameCanvas.addEventListener('mousedown', (e) => {
     if (state.phase !== 'playing') return; AudioSys.init();
-    if (!state.pointerLocked && state.mode === 'solo') try { gameCanvas.requestPointerLock && gameCanvas.requestPointerLock(); } catch (_) {}
+    if (!state.pointerLocked && (state.mode === 'solo' || isOnlineMode())) try { gameCanvas.requestPointerLock && gameCanvas.requestPointerLock(); } catch (_) {}
     if (e.button === 0) state.mouseLeft = true; if (e.button === 2) state.mouseRight = true;
     state.dragging = true; state.lastMouseX = e.clientX; state.lastMouseY = e.clientY;
   });
@@ -2494,9 +2788,16 @@
   document.getElementById('btnSavePause').addEventListener('click', saveGame);
   document.getElementById('btnResume').addEventListener('click', () => { state.phase='playing'; document.getElementById('pauseModal').classList.add('hidden'); });
   document.getElementById('btnRestartPause').addEventListener('click', () => startMatch(true));
-  document.getElementById('btnTitlePause').addEventListener('click', () => { state.phase='title'; document.getElementById('pauseModal').classList.add('hidden'); document.getElementById('titleModal').classList.remove('hidden'); refreshLoadBtn(); });
-  document.getElementById('btnEndMenu').addEventListener('click', () => { state.phase='title'; document.getElementById('endModal').classList.add('hidden'); document.getElementById('titleModal').classList.remove('hidden'); refreshLoadBtn(); });
+  document.getElementById('btnTitlePause').addEventListener('click', () => { if (isOnlineMode()) OnlineNet.leaveToMenu(); else { state.phase='title'; document.getElementById('pauseModal').classList.add('hidden'); document.getElementById('titleModal').classList.remove('hidden'); refreshLoadBtn(); } });
+  document.getElementById('btnEndMenu').addEventListener('click', () => { if (isOnlineMode()) OnlineNet.leaveToMenu(); else { state.phase='title'; document.getElementById('endModal').classList.add('hidden'); document.getElementById('titleModal').classList.remove('hidden'); refreshLoadBtn(); } });
   document.getElementById('btnNextAction').addEventListener('click', (e) => {
+    if (e.target.dataset.action === 'online_lobby') {
+      document.getElementById('endModal').classList.add('hidden');
+      document.getElementById('titleModal').classList.remove('hidden');
+      state.phase = 'title';
+      OnlineNet.openModal();
+      return;
+    }
     if (e.target.dataset.action === 'next') { state.mapIdx = Math.min(MAPS.length-1, state.mapIdx+1); startMatch(true); }
     else { startMatch(true); }
   });
@@ -2551,15 +2852,20 @@
       const k = state.keys;
       const p1Mx = (k['KeyD']?1:0) - (k['KeyA']?1:0) + state.touchMove.x;
       const p1Mz = (k['KeyS']?1:0) - (k['KeyW']?1:0) + state.touchMove.y;
-      const arrowTurn = state.mode === 'solo' ? ((k['ArrowLeft']?1:0) - (k['ArrowRight']?1:0)) : 0;
+      const soloOrOnline = state.mode === 'solo' || isOnlineMode();
+      const arrowTurn = soloOrOnline ? ((k['ArrowLeft']?1:0) - (k['ArrowRight']?1:0)) : 0;
       const p1Turn = (k['KeyQ']?1:0) - (k['KeyE']?1:0) + arrowTurn + (state.pointerLocked ? 0 : mouseEdgeTurn);
-      if (state.mode === 'solo') {
+      if (soloOrOnline) {
         if (k['ArrowUp']) state.p1.pitch = Math.min(1.32, state.p1.pitch + 1.65 * dt);
         if (k['ArrowDown']) state.p1.pitch = Math.max(-1.32, state.p1.pitch - 1.65 * dt);
       }
       updatePlayerObj(state.p1, camera1, p1Mx, p1Mz, p1Turn, !!k['Space'], state.mouseLeft||!!k['KeyF']||state.touchFire, state.mouseRight||!!k['KeyR']||state.touchAlt, dt);
 
-      if (state.mode !== 'solo') {
+      if (isOnlineMode()) {
+        OnlineNet.tick(dt);
+        p2Avatar.position.set(state.p2.px, state.p2.py - 0.1, state.p2.pz);
+        oppNameSprite.position.set(state.p2.px, state.p2.py + 2.25, state.p2.pz);
+      } else if (state.mode !== 'solo') {
         const p2Mx = ((k['KeyL']||k['ArrowRight'])?1:0) - ((k['KeyJ']||k['ArrowLeft'])?1:0);
         const p2Mz = ((k['KeyK']||k['ArrowDown'])?1:0) - ((k['KeyI']||k['ArrowUp'])?1:0);
         const p2Turn = (k['KeyU']?1:0) - (k['KeyO']?1:0);
@@ -2568,12 +2874,14 @@
         p2Avatar.position.set(state.p2.px, state.p2.py - 0.1, state.p2.pz);
       }
 
-      if (state.mode !== 'dm') {
+      const spawnMonsters = state.mode === 'solo' || state.mode === 'coop' || (state.mode === 'online_coop' && OnlineNet.mySlot === 1);
+      if (spawnMonsters) {
         state.spawnTimer -= dt;
         if (enemies.length < Math.min(10, 5 + state.wave) && state.spawnTimer <= 0) { spawnEnemy(); state.spawnTimer = 1.9; }
       }
 
-      // Enemies update
+      // Enemies update (skipped on online_coop guest; host syncs enemy state)
+      if (!(state.mode === 'online_coop' && OnlineNet.mySlot === 2))
       for (let i = enemies.length-1; i >= 0; i--) {
         const e = enemies[i]; if (!e.alive) { enemies.splice(i,1); continue; }
         const targetP = (state.mode!=='solo' && Math.hypot(state.p2.px-e.x,state.p2.pz-e.z) < Math.hypot(state.p1.px-e.x,state.p1.pz-e.z)) ? state.p2 : state.p1;
@@ -2608,9 +2916,12 @@
         let hit = Math.abs(pr.x)>ARENA_HALF || Math.abs(pr.z)>ARENA_HALF || pr.y<=0.15;
         if (pr.owner === 'player') {
           for (const e of enemies) if (e.alive && Math.hypot(pr.x-e.x,pr.z-e.z)<e.radius+0.5 && pr.y>e.y && pr.y<e.y+e.height+0.4) { hit = true; break; }
+          if (state.mode === 'online_dm' && Math.hypot(pr.x - state.p2.px, pr.y - state.p2.py, pr.z - state.p2.pz) < 1.65) { hit = true; }
           if (hit) { pr.alive=false; explodeAt(pr.x,pr.y,pr.z,pr.type==='bfg'?20:8,pr.dmg,pr.type==='bfg'?0x2dff7a:pr.type==='shockOrb'?0xc855ff:0xff5500,pr.type==='bfg',pr.ownerP); }
+        } else if (pr.owner === 'remote') {
+          if (hit) { pr.alive = false; spawnShockwave(pr.x, pr.y, pr.z, pr.type==='shockOrb'?0xc855ff:0xff5500, 4.5); }
         } else {
-          [state.p1, ...(state.mode!=='solo'?[state.p2]:[])].forEach(tp => {
+          [state.p1, ...(state.mode==='coop'||state.mode==='dm'?[state.p2]:[])].forEach(tp => {
             if (Math.hypot(pr.x-tp.px, pr.y-tp.py, pr.z-tp.pz) < 1.2) { pr.alive=false; damagePlayer(tp, pr.dmg, pr.x, pr.z); }
           });
           if (hit) pr.alive = false;
@@ -2618,10 +2929,11 @@
       }
 
       // Pickups
-      for (const pk of pickups) {
+      for (let pkIdx = 0; pkIdx < pickups.length; pkIdx++) {
+        const pk = pickups[pkIdx];
         if (!pk.active) { pk.timer -= dt; if (pk.timer <= 0) { pk.active=true; pk.mesh.visible=true; } continue; }
         pk.mesh.rotation.y += dt*2.4;
-        [state.p1, ...(state.mode!=='solo'?[state.p2]:[])].forEach(tp => {
+        [state.p1, ...(state.mode==='coop'||state.mode==='dm'?[state.p2]:[])].forEach(tp => {
           if (pk.active && Math.hypot(tp.px-pk.x, tp.pz-pk.z) < 2.2) {
             if (pk.type==='medkit') { const cap = Math.max(100, tp.maxHp || 100); tp.hp = Math.max(tp.hp, Math.min(cap, tp.hp+30)); }
             else if (pk.type==='mega') tp.hp = Math.min(200, tp.hp+60);
@@ -2632,7 +2944,9 @@
             else if (pk.type==='cells') tp.ammo.cells += 20;
             else if (pk.type==='bfg') tp.ammo.bfg += 2;
             else if (pk.type==='amp') { state.ampTimer = 15; showAnnouncer('DAMAGE AMP ×2!', 'UT OVERDRIVE', true); }
-            pk.active = false; pk.timer = 15; pk.mesh.visible = false; AudioSys.playPickup(pk.type); updateHud();
+            pk.active = false; pk.timer = 15; pk.mesh.visible = false; AudioSys.playPickup(pk.type);
+            if (isOnlineMode() && tp.idx === 1) OnlineNet.sendPickup(pkIdx, pk.type);
+            updateHud();
           }
         });
       }
@@ -2667,12 +2981,16 @@
 
     // Render 1P Fullscreen OR 2P True Split-Screen!
     const W = window.innerWidth, H = window.innerHeight;
-    if (state.mode === 'solo') {
+    if (state.mode === 'solo' || isOnlineMode()) {
       renderer.setScissorTest(false);
       renderer.setViewport(0, 0, W, H);
       camera1.aspect = W / H; camera1.updateProjectionMatrix();
+      p1Avatar.visible = false;
+      p2Avatar.visible = isOnlineMode();
+      oppNameSprite.visible = isOnlineMode();
       renderer.render(scene, camera1);
     } else {
+      oppNameSprite.visible = false;
       renderer.setScissorTest(true);
       const half = Math.floor(W / 2);
       // Left Half: Player 1
@@ -2855,6 +3173,772 @@
   window.addEventListener('DOMContentLoaded', () => {
     try { onResize(); buildMap(0); buildWeaponRack(); updateHud(); refreshLoadBtn(); } catch (err) { console.warn('Init warn:', err); }
   });
+
+  // ==================== ONLINE MULTIPLAYER & MATCHMAKING (v2.3.0) ====================
+  const SERVER_URL_KEY = 'phobos99_server_url_v1';
+  function isOnlineMode() { return state.mode === 'online_dm' || state.mode === 'online_coop'; }
+
+  function defaultServerUrl() {
+    const saved = localStorage.getItem(SERVER_URL_KEY);
+    if (saved && /^wss?:\/\//i.test(saved.trim())) return saved.trim();
+    const proto = location.protocol;
+    const host = location.hostname;
+    if (proto === 'https:' && host && host !== 'appassets.androidplatform.net' && host !== 'localhost' && host !== '127.0.0.1') {
+      return 'wss://' + location.host;
+    }
+    return 'ws://127.0.0.1:8787';
+  }
+
+  function normalizeServerUrl(raw) {
+    let s = (raw || '').trim();
+    if (!s) return '';
+    if (/^https:\/\//i.test(s)) s = 'wss://' + s.slice(8);
+    else if (/^http:\/\//i.test(s)) s = 'ws://' + s.slice(7);
+    else if (!/^wss?:\/\//i.test(s)) s = (/^(localhost|127\.0\.0\.1|10\.|192\.168\.)/i.test(s) ? 'ws://' : 'wss://') + s;
+    return s.replace(/\/+$/, '');
+  }
+
+  const OnlineNet = {
+    ws: null,
+    url: defaultServerUrl(),
+    connected: false,
+    connecting: false,
+    clientId: null,
+    rttMs: null,
+    playersOnline: 0,
+    room: null,
+    mySlot: 0,
+    oppName: 'RIVAL',
+    oppProfile: null,
+    queued: false,
+    qmMode: 'online_dm',
+    pingTimer: null,
+    connectTimer: null,
+    stateSendAcc: 0,
+    coopSendAcc: 0,
+    oppTarget: { x: 24, y: 3.2, z: -20, yaw: 0, valid: false },
+    pendingAction: null,
+
+    myProfilePayload() {
+      const p = profiles.p1 || {};
+      return {
+        callsign: p.name || 'DOOMSLAYER',
+        skin: p.skin || 'classic',
+        accent: p.accent || '#00e5ff',
+        perk: p.perk || 'balanced',
+        startWpn: typeof p.startWpn === 'number' ? p.startWpn : 1
+      };
+    },
+
+    setError(msg) {
+      const el = document.getElementById('onlineError');
+      if (!el) return;
+      if (!msg) { el.classList.add('hidden'); el.textContent = ''; }
+      else { el.textContent = msg; el.classList.remove('hidden'); }
+    },
+
+    setStatusPill(kind, text) {
+      const el = document.getElementById('onlineStatusPill');
+      if (!el) return;
+      el.className = 'online-pill' + (kind ? ' ' + kind : '');
+      el.textContent = text;
+    },
+
+    send(obj) {
+      if (!this.ws || this.ws.readyState !== 1) return false;
+      try { this.ws.send(JSON.stringify(obj)); return true; } catch (_) { return false; }
+    },
+
+    disconnect(silent = true) {
+      clearInterval(this.pingTimer); this.pingTimer = null;
+      clearTimeout(this.connectTimer); this.connectTimer = null;
+      this.connecting = false;
+      this.connected = false;
+      this.queued = false;
+      this.room = null;
+      this.mySlot = 0;
+      this.rttMs = null;
+      if (this.ws) {
+        const old = this.ws; this.ws = null;
+        try { old.onclose = null; old.onerror = null; old.onmessage = null; old.close(); } catch (_) {}
+      }
+      if (!silent) this.setStatusPill('', '● OFFLINE');
+      this.renderLobbyUI();
+    },
+
+    connect(rawUrl, afterConnect) {
+      const url = normalizeServerUrl(rawUrl || document.getElementById('onlineServerUrl').value);
+      if (!url || !/^wss?:\/\/[^\s/]+/i.test(url)) {
+        this.setError('Enter a valid server URL, e.g. wss://your-server.example.com or ws://127.0.0.1:8787');
+        this.setStatusPill('err', '● INVALID URL');
+        return;
+      }
+      this.url = url;
+      localStorage.setItem(SERVER_URL_KEY, url);
+      const inp = document.getElementById('onlineServerUrl');
+      if (inp) inp.value = url;
+
+      if (this.connected && this.ws && this.ws.readyState === 1 && this.ws.url.replace(/\/+$/, '') === url) {
+        if (afterConnect) afterConnect();
+        return;
+      }
+
+      this.disconnect(true);
+      this.setError('');
+      this.connecting = true;
+      this.pendingAction = afterConnect || null;
+      this.setStatusPill('wait', '● CONNECTING...');
+
+      let ws;
+      try {
+        ws = new WebSocket(url);
+      } catch (err) {
+        this.connecting = false;
+        this.setStatusPill('err', '● UNREACHABLE');
+        this.setError('Cannot open WebSocket to ' + url + '. ' + (err && err.message ? err.message : 'Check the address.'));
+        return;
+      }
+      this.ws = ws;
+
+      this.connectTimer = setTimeout(() => {
+        if (this.connecting && !this.connected) {
+          this.disconnect(true);
+          this.setStatusPill('err', '● TIMED OUT');
+          this.setError('Could not reach matchmaking server at ' + url + '. Check that the server is running and reachable.');
+        }
+      }, 5500);
+
+      ws.onopen = () => {
+        clearTimeout(this.connectTimer);
+        this.connecting = false;
+        this.connected = true;
+        this.setError('');
+        this.setStatusPill('ok', '● CONNECTED');
+        this.send({ type: 'hello', profile: this.myProfilePayload() });
+        this.send({ type: 'ping', t: performance.now() });
+        this.send({ type: 'list_rooms' });
+        this.pingTimer = setInterval(() => {
+          if (this.connected) this.send({ type: 'ping', t: performance.now() });
+        }, 2000);
+        if (this.pendingAction) {
+          const fn = this.pendingAction; this.pendingAction = null;
+          fn();
+        }
+      };
+
+      ws.onmessage = (ev) => {
+        let msg;
+        try { msg = JSON.parse(ev.data); } catch (_) { return; }
+        this.onMessage(msg);
+      };
+
+      ws.onerror = () => {};
+
+      ws.onclose = () => {
+        const wasConnected = this.connected;
+        const wasPlaying = isOnlineMode() && state.phase === 'playing';
+        clearInterval(this.pingTimer); this.pingTimer = null;
+        clearTimeout(this.connectTimer); this.connectTimer = null;
+        this.connecting = false;
+        this.connected = false;
+        this.queued = false;
+        this.ws = null;
+        this.setStatusPill('err', '● DISCONNECTED');
+        if (!wasConnected) {
+          this.setError('Could not connect to ' + this.url + '. Make sure the Phobos matchmaking server is running.');
+        } else {
+          this.setError('Disconnected from server (' + this.url + ').');
+        }
+        if (wasPlaying) {
+          showToast('CONNECTION LOST');
+          this.room = null; this.mySlot = 0;
+          endMatch('online_disconnect', 'CONNECTION LOST');
+        } else {
+          this.room = null; this.mySlot = 0;
+          this.renderLobbyUI();
+        }
+      };
+    },
+
+    ensureConnected(fn) {
+      if (this.connected && this.ws && this.ws.readyState === 1) { fn(); return; }
+      this.connect(document.getElementById('onlineServerUrl').value, fn);
+    },
+
+    onMessage(msg) {
+      switch (msg.type) {
+        case 'welcome':
+          this.clientId = msg.clientId;
+          this.playersOnline = msg.playersOnline || 1;
+          this.updatePill();
+          break;
+        case 'pong':
+          if (typeof msg.t === 'number') {
+            this.rttMs = Math.max(1, Math.round(performance.now() - msg.t));
+            this.updatePill();
+            const hp = document.getElementById('onlineHudPing');
+            if (hp) hp.textContent = this.rttMs + ' ms';
+          }
+          break;
+        case 'error':
+          this.setError(msg.message || 'Server error.');
+          break;
+        case 'queue_status':
+          this.queued = !!msg.queued;
+          document.getElementById('btnQuickMatch').classList.toggle('hidden', this.queued);
+          document.getElementById('btnCancelQueue').classList.toggle('hidden', !this.queued);
+          document.getElementById('queueStatusTxt').textContent = this.queued
+            ? ('Searching ' + (msg.mode === 'online_coop' ? '2P Co-Op' : '1v1 DM') + ' queue...')
+            : '';
+          break;
+        case 'room_list':
+          this.playersOnline = msg.playersOnline || this.playersOnline;
+          this.updatePill();
+          this.renderRoomBrowser(msg.rooms || []);
+          break;
+        case 'room_joined':
+          this.queued = false;
+          this.room = msg.room;
+          this.mySlot = msg.slot;
+          this.setError('');
+          this.syncOpponentProfile();
+          this.renderLobbyUI();
+          if (msg.matchedVia === 'quick_match') showToast('MATCH FOUND! CLICK READY UP');
+          break;
+        case 'room_update':
+          this.room = msg.room;
+          this.syncOpponentProfile();
+          this.renderLobbyUI();
+          break;
+        case 'room_left':
+          this.room = null;
+          this.mySlot = 0;
+          this.renderLobbyUI();
+          this.send({ type: 'list_rooms' });
+          break;
+        case 'opponent_left':
+          showToast((msg.callsign || 'OPPONENT') + ' LEFT THE MATCH');
+          addFeed((msg.callsign || 'OPPONENT') + ' DISCONNECTED', '#ff8080');
+          break;
+        case 'match_start':
+          this.room = msg.room;
+          this.syncOpponentProfile();
+          this.startOnlineMatch(msg);
+          break;
+        case 'opp_state':
+          if (state.phase !== 'playing') return;
+          this.oppTarget.x = msg.x;
+          this.oppTarget.y = msg.y;
+          this.oppTarget.z = msg.z;
+          this.oppTarget.yaw = msg.yaw;
+          this.oppTarget.valid = true;
+          state.p2.hp = msg.hp;
+          state.p2.armor = msg.armor;
+          state.p2.curWeapon = msg.wpn || 1;
+          break;
+        case 'opp_shot':
+          if (state.phase !== 'playing') return;
+          this.renderRemoteShot(msg);
+          break;
+        case 'damage':
+          if (state.phase !== 'playing') return;
+          if (msg.victimSlot === this.mySlot) {
+            const prevArmor = state.p1.armor;
+            state.p1.hp = msg.hp;
+            state.p1.armor = msg.armor;
+            if (prevArmor > 0 && state.p1.armor <= 0) { AudioSys.playShieldBreak(); flash('#33eeff', 0.36); }
+            state.facePain = 0.4;
+            if (typeof msg.srcX === 'number' && typeof msg.srcZ === 'number') pushDmgArc(state.p1, msg.srcX, msg.srcZ);
+            state.p1.shake = Math.min(0.75, state.p1.shake + 0.16);
+            AudioSys.playPain(); haptic(55); addScreenBlood(1);
+            updateHud();
+          } else {
+            state.p2.hp = msg.hp;
+            state.p2.armor = msg.armor;
+            spawnGoreBurst(state.p2.px, state.p2.py, state.p2.pz, true);
+          }
+          break;
+        case 'kill':
+          if (msg.scores) {
+            const oppSlot = this.mySlot === 1 ? 2 : 1;
+            state.p1.frags = msg.scores[this.mySlot] || 0;
+            state.p2.frags = msg.scores[oppSlot] || 0;
+            state.frags = state.p1.frags;
+          }
+          if (msg.killerSlot === this.mySlot) {
+            state.streak++;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            if (msg.headshot) state.headshots++;
+            showAnnouncer('FRAG SCORED!', msg.killerName + ' → ' + msg.victimName, true);
+            addFeed('YOU FRAGGED ' + msg.victimName + (msg.headshot ? ' [HEADSHOT]' : ''), '#5dffb0');
+          } else {
+            state.streak = 0;
+            AudioSys.playPlayerDeath();
+            showAnnouncer('FRAGGED!', 'BY ' + msg.killerName, true);
+            addFeed(msg.killerName + ' FRAGGED YOU', '#ff5555');
+          }
+          updateHud();
+          break;
+        case 'respawn':
+          if (msg.slot === this.mySlot) {
+            state.p1.px = msg.x; state.p1.py = msg.y; state.p1.pz = msg.z;
+            state.p1.yaw = msg.yaw || 0; state.p1.vx = 0; state.p1.vy = 0; state.p1.vz = 0;
+            state.p1.hp = msg.hp; state.p1.armor = msg.armor;
+            AudioSys.playRespawn();
+            updateHud();
+          } else {
+            state.p2.px = msg.x; state.p2.py = msg.y; state.p2.pz = msg.z;
+            this.oppTarget.x = msg.x; this.oppTarget.y = msg.y; this.oppTarget.z = msg.z;
+            state.p2.hp = msg.hp; state.p2.armor = msg.armor;
+          }
+          break;
+        case 'pickup_taken':
+          if (typeof msg.pickupIdx === 'number' && pickups[msg.pickupIdx]) {
+            pickups[msg.pickupIdx].active = false;
+            pickups[msg.pickupIdx].timer = 15;
+            pickups[msg.pickupIdx].mesh.visible = false;
+          }
+          break;
+        case 'coop_sync':
+          if (state.mode === 'online_coop' && this.mySlot === 2 && state.phase === 'playing') {
+            this.applyCoopSync(msg);
+          }
+          break;
+        case 'coop_hit_enemy':
+          if (state.mode === 'online_coop' && this.mySlot === 1 && state.phase === 'playing') {
+            const e = enemies[msg.enemyIdx];
+            if (e && e.alive) damageEnemy(e, msg.dmg, !!msg.hs, new THREE.Vector3(0, 0.2, 0), state.p2);
+          }
+          break;
+        case 'rematch_status':
+          this.room = msg.room || this.room;
+          this.updateRematchUI();
+          break;
+        case 'match_end':
+          this.room = msg.room || this.room;
+          this.handleOnlineMatchEnd(msg);
+          break;
+      }
+    },
+
+    updatePill() {
+      if (!this.connected) return;
+      const p = this.rttMs !== null ? (this.rttMs + ' ms') : '...';
+      this.setStatusPill('ok', '● CONNECTED • ' + p + ' • ' + this.playersOnline + ' ONLINE');
+    },
+
+    syncOpponentProfile() {
+      if (!this.room || !this.room.players) return;
+      const opp = this.room.players.find(pl => pl.slot !== this.mySlot);
+      if (opp && opp.profile) {
+        this.oppProfile = opp.profile;
+        this.oppName = opp.profile.callsign || 'RIVAL';
+        if (p2Avatar && p2Avatar.material) {
+          p2Avatar.material.map = SKIN_TEX[opp.profile.skin] || sprBotXan;
+          p2Avatar.material.color.set(opp.profile.skin === 'classic' ? '#ffffff' : opp.profile.accent);
+          p2Avatar.material.needsUpdate = true;
+        }
+        updateOppNameplate(this.oppName, opp.profile.accent);
+      } else {
+        this.oppProfile = null;
+        this.oppName = 'RIVAL';
+      }
+    },
+
+    renderRoomBrowser(list) {
+      const box = document.getElementById('roomBrowserList');
+      const sum = document.getElementById('browserSummary');
+      if (!box) return;
+      if (sum) sum.textContent = list.length + ' open public room' + (list.length === 1 ? '' : 's') + ' (' + this.playersOnline + ' online):';
+      if (!list.length) {
+        box.innerHTML = '<div style="font-size:12px;color:#7f96ad;padding:10px 0;">No open public rooms right now. Create one or use Quick Match!</div>';
+        return;
+      }
+      box.innerHTML = '';
+      list.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'room-row';
+        const modeLbl = r.mode === 'online_coop' ? '2P Co-Op' : ('1v1 DM (' + r.fragLimit + ')');
+        const mapName = MAPS[r.mapIdx] ? MAPS[r.mapIdx].name : ('Map ' + (r.mapIdx + 1));
+        const info = document.createElement('div');
+        info.innerHTML = '<span class="room-code-tag">' + r.code + '</span> &nbsp;<b>' + r.hostName + '</b> • ' + modeLbl + ' • ' + mapName + ' (' + r.players + '/' + r.maxPlayers + ')';
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'opt-btn'; btn.style.padding = '5px 12px';
+        btn.textContent = 'JOIN';
+        btn.addEventListener('click', () => this.ensureConnected(() => this.send({ type: 'join_room', code: r.code, profile: this.myProfilePayload() })));
+        row.appendChild(info); row.appendChild(btn);
+        box.appendChild(row);
+      });
+    },
+
+    renderLobbyUI() {
+      const menuV = document.getElementById('onlineMenuView');
+      const lobbyV = document.getElementById('onlineLobbyView');
+      const selfSum = document.getElementById('onlineSelfSummary');
+      if (selfSum) selfSum.textContent = (profiles.p1.name || 'DOOMSLAYER') + ' • ' + (PERKS[profiles.p1.perk] ? PERKS[profiles.p1.perk].label : 'Balanced');
+
+      if (!this.room) {
+        menuV.classList.remove('hidden');
+        lobbyV.classList.add('hidden');
+        document.getElementById('btnQuickMatch').classList.toggle('hidden', this.queued);
+        document.getElementById('btnCancelQueue').classList.toggle('hidden', !this.queued);
+        return;
+      }
+
+      menuV.classList.add('hidden');
+      lobbyV.classList.remove('hidden');
+      document.getElementById('lobbyCodeVal').textContent = this.room.code;
+      const modeLbl = this.room.mode === 'online_coop' ? '2P Co-Op' : ('1v1 Deathmatch • First to ' + this.room.fragLimit);
+      const mapName = MAPS[this.room.mapIdx] ? MAPS[this.room.mapIdx].name : 'Phobos Deck';
+      document.getElementById('lobbyMetaTxt').textContent = modeLbl + ' • ' + mapName;
+
+      for (const slot of [1, 2]) {
+        const card = document.getElementById('lobbyCard' + slot);
+        const pl = this.room.players.find(p => p.slot === slot);
+        if (!pl) {
+          card.style.borderColor = 'rgba(255,255,255,0.14)';
+          card.innerHTML = '<div style="font-size:12px;color:#7f96ad;font-weight:700;">WAITING FOR FIGHTER ' + slot + '...<br><span style="font-size:11px;font-weight:400;">Share code <b>' + this.room.code + '</b></span></div>';
+        } else {
+          const pr = pl.profile || {};
+          const imgSrc = getSkinSrc(pr.skin || 'classic');
+          const youTag = pl.slot === this.mySlot ? ' (YOU)' : '';
+          const hostTag = pl.isHost ? ' ★ HOST' : '';
+          card.style.borderColor = pr.accent || '#00e5ff';
+          card.innerHTML =
+            '<img src="' + imgSrc + '" alt="Fighter">' +
+            '<div><div style="font-size:14px;font-weight:900;color:#fff;">' + (pr.callsign || 'MARINE') + youTag + '</div>' +
+            '<div style="font-size:10px;color:#9cc8e8;font-weight:700;">' + (pr.perk || 'balanced').toUpperCase() + hostTag + '</div>' +
+            '<span class="lobby-ready-tag ' + (pl.ready ? 'ready' : '') + '">' + (pl.ready ? '✓ READY' : 'NOT READY') + '</span></div>';
+        }
+      }
+
+      const me = this.room.players.find(p => p.slot === this.mySlot);
+      const readyBtn = document.getElementById('btnLobbyReady');
+      readyBtn.textContent = (me && me.ready) ? 'CANCEL READY' : 'READY UP';
+      readyBtn.disabled = this.room.players.length < 2;
+      readyBtn.style.opacity = this.room.players.length < 2 ? '0.55' : '1';
+      document.getElementById('lobbyHintTxt').textContent = this.room.players.length < 2
+        ? 'Waiting for a second fighter to join room ' + this.room.code + '...'
+        : 'Both fighters connected! Click READY UP to enter the arena.';
+    },
+
+    startOnlineMatch(msg) {
+      const r = msg.room;
+      state.mode = r.mode;
+      state.mapIdx = r.mapIdx;
+      state.variant = r.variant || 'standard';
+      document.getElementById('onlineModal').classList.add('hidden');
+      document.getElementById('endModal').classList.add('hidden');
+      document.getElementById('btnRematch').classList.add('hidden');
+      document.getElementById('rematchStatus').textContent = '';
+
+      AudioSys.init();
+      buildMap(state.mapIdx);
+      state.phase = 'playing';
+      state.frags = 0; state.wave = 1; state.streak = 0; state.bestStreak = 0; state.multiCount = 0;
+      state.firstBlood = false; state.headshots = 0; state.shockCombos = 0; state.elapsed = 0;
+      medals.clear(); dmgArcs.length = 0; floatTexts.length = 0; reqWakeLock();
+
+      const oppSlot = this.mySlot === 1 ? 2 : 1;
+      const mySp = (msg.spawns && msg.spawns[this.mySlot]) || { x: -24, y: 3.2, z: 20, yaw: Math.PI * 0.75 };
+      const opSp = (msg.spawns && msg.spawns[oppSlot]) || { x: 24, y: 3.2, z: -20, yaw: -Math.PI * 0.25 };
+      state.p1 = makePlayer(1, mySp.x, mySp.y, mySp.z, mySp.yaw);
+      state.p2 = makePlayer(2, opSp.x, opSp.y, opSp.z, opSp.yaw);
+      this.oppTarget = { x: opSp.x, y: opSp.y, z: opSp.z, yaw: opSp.yaw, valid: true };
+
+      applyProfilesToGame();
+      this.syncOpponentProfile();
+      p1Avatar.visible = false; p2Avatar.visible = true; oppNameSprite.visible = true;
+      document.getElementById('titleModal').classList.add('hidden');
+      document.getElementById('pauseModal').classList.add('hidden');
+      elFeed.innerHTML = '';
+
+      if (state.mode === 'online_coop' && this.mySlot === 1) {
+        for (let i = 0; i < 5; i++) spawnEnemy();
+      }
+      renderMutatorBadges();
+      buildWeaponRack(); updateHud();
+      AudioSys.playRespawn();
+      showAnnouncer(
+        state.mode === 'online_dm' ? 'ONLINE 1v1' : 'ONLINE CO-OP',
+        state.mode === 'online_dm' ? ('VS ' + this.oppName + ' • FIRST TO ' + r.fragLimit) : ('WITH ' + this.oppName + ' • CLEAR THE ARENA'),
+        true
+      );
+      addFeed('CONNECTED TO ROOM ' + r.code + ' VS ' + this.oppName, '#00e5ff');
+    },
+
+    tick(dt) {
+      if (!this.connected || !this.room) return;
+      if (this.oppTarget.valid) {
+        const d = Math.hypot(this.oppTarget.x - state.p2.px, this.oppTarget.y - state.p2.py, this.oppTarget.z - state.p2.pz);
+        if (d > 18) {
+          state.p2.px = this.oppTarget.x; state.p2.py = this.oppTarget.y; state.p2.pz = this.oppTarget.z;
+        } else {
+          const alpha = Math.min(1, dt * 16);
+          state.p2.px += (this.oppTarget.x - state.p2.px) * alpha;
+          state.p2.py += (this.oppTarget.y - state.p2.py) * alpha;
+          state.p2.pz += (this.oppTarget.z - state.p2.pz) * alpha;
+        }
+        state.p2.yaw = this.oppTarget.yaw;
+      }
+
+      this.stateSendAcc += dt;
+      if (this.stateSendAcc >= 0.05) {
+        this.stateSendAcc = 0;
+        this.send({
+          type: 'state',
+          x: Math.round(state.p1.px * 100) / 100,
+          y: Math.round(state.p1.py * 100) / 100,
+          z: Math.round(state.p1.pz * 100) / 100,
+          yaw: Math.round(state.p1.yaw * 1000) / 1000,
+          pitch: Math.round(state.p1.pitch * 1000) / 1000,
+          vx: Math.round(state.p1.vx * 10) / 10,
+          vy: Math.round(state.p1.vy * 10) / 10,
+          vz: Math.round(state.p1.vz * 10) / 10,
+          wpn: state.p1.curWeapon,
+          muzzle: state.p1.muzzleFlash > 0
+        });
+      }
+
+      if (state.mode === 'online_coop' && this.mySlot === 1) {
+        this.coopSendAcc += dt;
+        if (this.coopSendAcc >= 0.1) {
+          this.coopSendAcc = 0;
+          const snap = [];
+          for (let i = 0; i < enemies.length; i++) {
+            const e = enemies[i];
+            if (!e.alive) continue;
+            snap.push({ i, t: e.type, x: Math.round(e.x*10)/10, y: Math.round(e.y*10)/10, z: Math.round(e.z*10)/10, hp: Math.ceil(e.hp), mhp: e.maxHp });
+          }
+          this.send({
+            type: 'coop_sync',
+            frags: state.frags,
+            wave: state.wave,
+            portalOpen: !!(exitPortalObj && exitPortalObj.unlocked),
+            enemies: snap
+          });
+        }
+      }
+    },
+
+    applyCoopSync(msg) {
+      state.frags = msg.frags || 0;
+      state.wave = msg.wave || 1;
+      if (msg.portalOpen && exitPortalObj && !exitPortalObj.unlocked) checkPortalUnlock();
+      const list = msg.enemies || [];
+      while (enemies.length > list.length) {
+        const rem = enemies.pop();
+        if (rem && rem.mesh) scene.remove(rem.mesh);
+      }
+      for (let idx = 0; idx < list.length; idx++) {
+        const s = list[idx];
+        if (!enemies[idx]) { spawnEnemy(); }
+        const e = enemies[idx];
+        if (!e) continue;
+        e.netIdx = s.i;
+        e.x = s.x; e.y = s.y; e.z = s.z;
+        e.hp = s.hp; e.maxHp = s.mhp || e.maxHp;
+        e.mesh.position.set(e.x, e.y, e.z);
+        e.hpFill.scale.x = 1.78 * Math.max(0.05, e.hp / e.maxHp);
+      }
+      updateHud();
+    },
+
+    renderRemoteShot(msg) {
+      const w = WEAPONS[msg.wpn] || WEAPONS[1];
+      AudioSys.playWeapon(w.id, !!msg.alt);
+      const orig = new THREE.Vector3(msg.ox, msg.oy, msg.oz);
+      const dir = new THREE.Vector3(msg.dx, msg.dy, msg.dz).normalize();
+      if (msg.isShock) {
+        spawnBeam(orig, orig.clone().addScaledVector(dir, 55), 0xc855ff, 0.13);
+      } else if (w.id === 'rocket' || w.id === 'flak' || w.id === 'bfg' || (w.id === 'shock' && msg.alt)) {
+        const pType = w.id === 'bfg' ? 'bfg' : (w.id === 'shock' ? 'shockOrb' : 'rocket');
+        const col = w.id === 'bfg' ? 0x2dff7a : (w.id === 'shock' ? 0xc855ff : 0xff6600);
+        spawnProj(pType, orig, dir, w.id === 'shock' ? 24 : 42, 0, 'remote', col);
+      } else {
+        spawnBeam(orig, orig.clone().addScaledVector(dir, 36), 0xffaa44, 0.05);
+      }
+    },
+
+    sendShot(wpn, alt, muzzle, fwd, isShock) {
+      this.send({
+        type: 'shot', wpn, alt: !!alt,
+        ox: Math.round(muzzle.x*100)/100, oy: Math.round(muzzle.y*100)/100, oz: Math.round(muzzle.z*100)/100,
+        dx: Math.round(fwd.x*1000)/1000, dy: Math.round(fwd.y*1000)/1000, dz: Math.round(fwd.z*1000)/1000,
+        isShock: !!isShock
+      });
+    },
+
+    sendHit(dmg, weaponId, headshot) {
+      this.send({ type: 'hit', dmg: Math.round(dmg), weaponId, headshot: !!headshot });
+    },
+
+    sendPickup(pickupIdx, pickupType) {
+      this.send({ type: 'pickup', pickupIdx, pickupType });
+    },
+
+    sendCoopHit(enemyIdx, dmg, hs) {
+      this.send({ type: 'coop_hit_enemy', enemyIdx, dmg: Math.round(dmg), hs: !!hs });
+    },
+
+    handleOnlineMatchEnd(msg) {
+      const won = msg.winnerSlot === this.mySlot || msg.reason === 'coop_clear';
+      const title = msg.reason === 'opponent_disconnected'
+        ? 'OPPONENT DISCONNECTED'
+        : (msg.reason === 'coop_clear' ? 'CO-OP ARENA CLEARED!' : (won ? 'VICTORY!' : 'DEFEAT'));
+      endMatch('online_end', title);
+      document.getElementById('endSuper').textContent = state.mode === 'online_coop' ? 'ONLINE CO-OP COMPLETE' : 'ONLINE 1v1 COMPLETE';
+      document.getElementById('endSub').textContent = msg.reason === 'opponent_disconnected'
+        ? 'Your opponent left the arena. You win by forfeit!'
+        : ('Final Score: YOU ' + state.p1.frags + ' : ' + state.p2.frags + ' ' + this.oppName);
+      const btnNext = document.getElementById('btnNextAction');
+      btnNext.textContent = 'ONLINE LOBBY'; btnNext.dataset.action = 'online_lobby';
+      const btnRm = document.getElementById('btnRematch');
+      if (this.room && this.room.players && this.room.players.length === 2 && msg.reason !== 'opponent_disconnected') {
+        btnRm.classList.remove('hidden');
+        btnRm.disabled = false;
+        btnRm.textContent = 'REMATCH';
+      } else {
+        btnRm.classList.add('hidden');
+      }
+      this.updateRematchUI();
+    },
+
+    updateRematchUI() {
+      const el = document.getElementById('rematchStatus');
+      if (!el || !this.room) return;
+      const me = this.room.players.find(p => p.slot === this.mySlot);
+      const opp = this.room.players.find(p => p.slot !== this.mySlot);
+      if (me && me.rematch && !(opp && opp.rematch)) el.textContent = 'Rematch requested — waiting for ' + this.oppName + '...';
+      else if (opp && opp.rematch && !(me && me.rematch)) el.textContent = this.oppName + ' wants a REMATCH!';
+      else el.textContent = '';
+    },
+
+    leaveToMenu() {
+      if (this.connected && this.room) this.send({ type: 'leave_room' });
+      this.room = null; this.mySlot = 0;
+      state.mode = 'solo';
+      state.phase = 'title';
+      p2Avatar.visible = false; oppNameSprite.visible = false;
+      document.getElementById('pauseModal').classList.add('hidden');
+      document.getElementById('endModal').classList.add('hidden');
+      document.getElementById('onlineModal').classList.add('hidden');
+      document.getElementById('onlineHudPill').classList.add('hidden');
+      document.getElementById('titleModal').classList.remove('hidden');
+      refreshLoadBtn();
+    },
+
+    openModal() {
+      document.getElementById('onlineServerUrl').value = this.url;
+      this.setError('');
+      this.renderLobbyUI();
+      document.getElementById('onlineModal').classList.remove('hidden');
+      if (this.connected) this.send({ type: 'list_rooms' });
+    },
+
+    closeModal() {
+      if (this.queued && this.connected) this.send({ type: 'cancel_queue' });
+      this.queued = false;
+      document.getElementById('onlineModal').classList.add('hidden');
+    }
+  };
+
+  // Wire Online UI controls
+  document.getElementById('btnOnline').addEventListener('click', () => { AudioSys.init(); OnlineNet.openModal(); });
+  document.getElementById('btnCloseOnline').addEventListener('click', () => OnlineNet.closeModal());
+  document.getElementById('btnOnlineConnect').addEventListener('click', () => OnlineNet.connect(document.getElementById('onlineServerUrl').value));
+  document.getElementById('onlineServerUrl').addEventListener('keydown', (e) => { if (e.key === 'Enter') OnlineNet.connect(e.target.value); });
+
+  document.getElementById('onlineTabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-otab]'); if (!b) return;
+    document.querySelectorAll('#onlineTabs button').forEach(x => x.classList.remove('selected'));
+    b.classList.add('selected');
+    const tab = b.dataset.otab;
+    ['quick', 'create', 'join', 'browse'].forEach(t => {
+      document.getElementById('otab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+    });
+    if (tab === 'browse' && OnlineNet.connected) OnlineNet.send({ type: 'list_rooms' });
+  });
+
+  ['qmModeDm', 'qmModeCoop'].forEach(id => {
+    document.getElementById(id).addEventListener('click', (e) => {
+      document.getElementById('qmModeDm').classList.remove('selected');
+      document.getElementById('qmModeCoop').classList.remove('selected');
+      e.currentTarget.classList.add('selected');
+      OnlineNet.qmMode = e.currentTarget.dataset.qmmode;
+    });
+  });
+
+  document.getElementById('btnQuickMatch').addEventListener('click', () => {
+    OnlineNet.ensureConnected(() => {
+      OnlineNet.send({
+        type: 'quick_match',
+        mode: OnlineNet.qmMode,
+        mapIdx: state.mapIdx,
+        variant: state.variant,
+        profile: OnlineNet.myProfilePayload()
+      });
+    });
+  });
+  document.getElementById('btnCancelQueue').addEventListener('click', () => {
+    OnlineNet.send({ type: 'cancel_queue' });
+  });
+
+  document.getElementById('btnCreateRoom').addEventListener('click', () => {
+    OnlineNet.ensureConnected(() => {
+      OnlineNet.send({
+        type: 'create_room',
+        mode: document.getElementById('crMode').value,
+        mapIdx: Number(document.getElementById('crMap').value),
+        variant: document.getElementById('crVariant').value,
+        fragLimit: Number(document.getElementById('crFrags').value),
+        isPublic: document.getElementById('crPublic').value === 'public',
+        profile: OnlineNet.myProfilePayload()
+      });
+    });
+  });
+
+  document.getElementById('btnJoinCode').addEventListener('click', () => {
+    const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+    OnlineNet.ensureConnected(() => {
+      OnlineNet.send({ type: 'join_room', code, profile: OnlineNet.myProfilePayload() });
+    });
+  });
+  document.getElementById('joinCodeInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('btnJoinCode').click();
+  });
+
+  document.getElementById('btnRefreshRooms').addEventListener('click', () => {
+    OnlineNet.ensureConnected(() => OnlineNet.send({ type: 'list_rooms' }));
+  });
+
+  document.getElementById('btnCopyCode').addEventListener('click', () => {
+    if (!OnlineNet.room) return;
+    const code = OnlineNet.room.code;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => showToast('COPIED ROOM CODE: ' + code)).catch(() => showToast('ROOM CODE: ' + code));
+    } else {
+      showToast('ROOM CODE: ' + code);
+    }
+  });
+
+  document.getElementById('btnLobbyReady').addEventListener('click', () => {
+    if (!OnlineNet.room) return;
+    const me = OnlineNet.room.players.find(p => p.slot === OnlineNet.mySlot);
+    OnlineNet.send({ type: 'set_ready', ready: !(me && me.ready) });
+  });
+
+  document.getElementById('btnLobbyLeave').addEventListener('click', () => {
+    OnlineNet.send({ type: 'leave_room' });
+  });
+
+  document.getElementById('btnRematch').addEventListener('click', () => {
+    OnlineNet.send({ type: 'rematch_vote' });
+    document.getElementById('btnRematch').disabled = true;
+    document.getElementById('btnRematch').textContent = 'WAITING...';
+  });
+
+
   window.onload = () => {
     const isNative = (window.PhobosNative && window.PhobosNative.isNative && window.PhobosNative.isNative()) || (window.AndroidBridge && window.AndroidBridge.isAndroidApp && window.AndroidBridge.isAndroidApp());
     if (isNative) {
@@ -2863,6 +3947,7 @@
     } else if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
+
     try { applyQuality(); onResize(); buildMap(state.mapIdx || 0); buildWeaponRack(); updateHud(); refreshLoadBtn(); } catch (err) { console.warn('Load warn:', err); }
     lastT = performance.now();
     requestAnimationFrame(loop);

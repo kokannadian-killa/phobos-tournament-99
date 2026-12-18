@@ -1,7 +1,7 @@
 # Android app
 
 A small native Android wrapper (one Java activity, no AndroidX, no Gradle) that runs the game offline
-inside a full-screen WebView. Current release: **v2.2.0** (`PhobosTournament99-v2.2.0.apk`).
+inside a full-screen WebView. Current release: **v2.3.0** (`PhobosTournament99-v2.3.0.apk`).
 
 ## How it works
 
@@ -9,7 +9,7 @@ inside a full-screen WebView. Current release: **v2.2.0** (`PhobosTournament99-v
   Three.js r128 (`web/vendor/three.min.js`), so the game never needs the network.
 - `MainActivity` serves them to the WebView from the fixed secure origin
   `https://appassets.androidplatform.net/` by intercepting requests. Nothing is loaded from the network.
-  The app declares only the `android.permission.VIBRATE` permission (not INTERNET). Using an https origin
+  The app declares `VIBRATE`, `INTERNET`, and `ACCESS_NETWORK_STATE` so players can optionally connect to a hosted `wss://` Phobos matchmaking server while keeping all single-player and local 2P modes 100% offline. A `network_security_config.xml` policy enforces TLS (`wss://` / `https://`) for internet servers and permits cleartext only on `localhost` / `127.0.0.1`. Using an https origin
   keeps WebGL and `localStorage` (save games) working like a normal web page.
 - Landscape only (`sensorLandscape`), immersive full-screen (hides status and navigation bars, draws into
   the display cutout on Android 9+; API 30+ `WindowInsetsController`), screen kept awake while playing.

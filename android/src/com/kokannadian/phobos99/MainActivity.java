@@ -39,8 +39,8 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Offline WebView wrapper for PHOBOS TOURNAMENT '99 (v2.2.0 - 5 Maps • 3 Variants • 2028 Ready).
- * Serves assets/www from https://appassets.androidplatform.net/ with zero network permissions,
+ * WebView wrapper for PHOBOS TOURNAMENT '99 (v2.3.0 - Offline + Hosted Online Multiplayer).
+ * Serves assets/www from https://appassets.androidplatform.net/ with optional WebSocket online multiplayer (prefers wss://),
  * exposes both window.PhobosNative (TTS announcer + typed haptics) and window.AndroidBridge (vibrate),
  * and supports API 30+ WindowInsetsController, API 33+ Predictive Back, and double-back-to-exit.
  */
@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     private static final String BACK_JS =
         "(function(){" +
         "var vis=function(id){var e=document.getElementById(id);return !!e&&!e.classList.contains('hidden');};" +
+        "if(vis('onlineModal')){var oc=document.getElementById('btnCloseOnline');if(oc){oc.click();}return 'online';}" +
         "if(vis('profileModal')){var c=document.getElementById('btnCancelProfile');if(c){c.click();}return 'profile';}" +
         "if(vis('pauseModal')){var r=document.getElementById('btnResume');if(r){r.click();}return 'resumed';}" +
         "if(vis('endModal')){var m=document.getElementById('btnEndMenu');if(m){m.click();}return 'menu';}" +
@@ -72,7 +73,7 @@ public class MainActivity extends Activity {
 
     private static final String AUTOPAUSE_JS =
         "(function(){var vis=function(id){var e=document.getElementById(id);return !!e&&!e.classList.contains('hidden');};" +
-        "if(vis('titleModal')||vis('pauseModal')||vis('endModal')||vis('profileModal')){return 'noop';}" +
+        "if(vis('titleModal')||vis('pauseModal')||vis('endModal')||vis('profileModal')||vis('onlineModal')){return 'noop';}" +
         ESC + "return 'paused';})()";
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -323,8 +324,8 @@ public class MainActivity extends Activity {
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri u = request.getUrl();
             if (!HOST.equals(u.getHost())) {
-                return new WebResourceResponse("text/plain", "utf-8", 403, "Blocked",
-                    new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
+                // Allow configured online multiplayer server requests (HTTPS/WSS) to pass through
+                return null;
             }
             String path = u.getPath();
             if (path == null || path.equals("/") || path.isEmpty()) path = "/index.html";
