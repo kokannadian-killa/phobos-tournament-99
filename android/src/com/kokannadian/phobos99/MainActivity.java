@@ -3,11 +3,13 @@ package com.kokannadian.phobos99;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Message;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.speech.tts.TextToSpeech;
@@ -39,7 +41,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * WebView wrapper for PHOBOS TOURNAMENT '99 (v2.3.0 - Offline + Hosted Online Multiplayer).
+ * WebView wrapper for PHOBOS TOURNAMENT '99 (v2.4.0 - Offline + Hosted Online Multiplayer, EH-i STUDIOS branding).
  * Serves assets/www from https://appassets.androidplatform.net/ with optional WebSocket online multiplayer (prefers wss://),
  * exposes both window.PhobosNative (TTS announcer + typed haptics) and window.AndroidBridge (vibrate),
  * and supports API 30+ WindowInsetsController, API 33+ Predictive Back, and double-back-to-exit.
@@ -123,7 +125,39 @@ public class MainActivity extends Activity {
                 Log.d(TAG, "console: " + cm.message() + " @" + cm.lineNumber());
                 return true;
             }
+
+            // v2.4.0: links with target="_blank" request a new window; route them to the external browser.
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+                final WebView probe = new WebView(view.getContext());
+                probe.setWebViewClient(new WebViewClient() {
+                    private boolean handled = false;
+                    private void route(WebView v, Uri u) {
+                        if (handled) return;
+                        handled = true;
+                        openExternal(u);
+                        v.stopLoading();
+                        v.post(new Runnable() { @Override public void run() { v.destroy(); } });
+                    }
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
+                        route(v, request.getUrl());
+                        return true;
+                    }
+                    // Fallback: some WebView versions load the new window's first URL without calling shouldOverrideUrlLoading.
+                    @Override
+                    public void onPageStarted(WebView v, String url, android.graphics.Bitmap favicon) {
+                        if (url != null && !"about:blank".equals(url)) route(v, Uri.parse(url));
+                    }
+                });
+                WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+                transport.setWebView(probe);
+                resultMsg.sendToTarget();
+                return true;
+            }
         });
+        web.getSettings().setSupportMultipleWindows(true);
+        web.getSettings().setJavaScriptCanOpenWindowsAutomatically(false);
         web.setLongClickable(false);
         web.setHapticFeedbackEnabled(false);
         web.setOnLongClickListener(new View.OnLongClickListener() {
@@ -319,6 +353,25 @@ public class MainActivity extends Activity {
         return super.dispatchKeyEvent(event);
     }
 
+    /** Opens http/https links in the system browser; other schemes are ignored. */
+    private void openExternal(Uri u) {
+        if (u == null) return;
+        String scheme = u.getScheme();
+        if (scheme == null) return;
+        scheme = scheme.toLowerCase(Locale.US);
+        if (!scheme.equals("http") && !scheme.equals("https")) return;
+        if (HOST.equals(u.getHost())) return;
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, u);
+            i.addCategory(Intent.CATEGORY_BROWSABLE);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+        } catch (Exception e) {
+            Log.w(TAG, "No app can open " + u, e);
+            Toast.makeText(this, "No browser available to open " + u, Toast.LENGTH_LONG).show();
+        }
+    }
+
     private final class LocalAssetClient extends WebViewClient {
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
@@ -343,7 +396,11 @@ public class MainActivity extends Activity {
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-            return !HOST.equals(request.getUrl().getHost());
+            Uri u = request.getUrl();
+            if (HOST.equals(u.getHost())) return false;
+            // v2.4.0: branding links (LIFECRAFT.WORLD, itch.io, Ko-fi) open in the external browser
+            openExternal(u);
+            return true; // never navigate the game WebView away from the bundled game
         }
 
         private WebResourceResponse notFound() {

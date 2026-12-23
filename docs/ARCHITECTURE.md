@@ -49,7 +49,7 @@ Important globals:
 | Name | Role |
 | --- | --- |
 | `state` | Match and player state |
-| `MAPS` | Three map definitions |
+| `MAPS` | Five map definitions |
 | `WEAPONS` | Six weapon definitions |
 | `scene` | Three.js scene |
 | `arenaGroup` | Group holding the current arena geometry |

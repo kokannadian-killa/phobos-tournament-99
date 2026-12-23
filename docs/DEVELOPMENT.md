@@ -91,7 +91,7 @@ Audio must start from a user gesture. Preserve the `AudioSys.init()` calls on st
 5. Update the title screen map buttons and `data-map` values.
 6. Update documentation and the map table in the README.
 
-The title screen currently exposes three map buttons. A fourth map needs a matching button and selection handling.
+The title screen exposes five map buttons. Another map needs a matching button and selection handling.
 
 ## Tuning checklist
 
@@ -112,7 +112,7 @@ There is no automated test suite. Run this checklist before shipping changes.
 
 - Page loads with no console errors.
 - Title screen renders an orbiting arena.
-- All three map buttons rebuild the preview without errors.
+- All five map buttons rebuild the preview without errors.
 - Mode and difficulty selection highlights correctly.
 
 ### Solo
