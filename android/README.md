@@ -31,6 +31,38 @@ inside a full-screen WebView. Current release: **v2.4.0** (`PhobosTournament99-v
 Set `ANDROID_TOOLS` to a folder containing `jdk-17*`, the build-tools folder and the platform folder, or set
 `JAVA_HOME`, `BUILD_TOOLS` and `ANDROID_JAR` individually.
 
+### Build toolchain on the shared build machine (do not delete)
+
+The v2.4.0 release APK and later builds on the shared machine use a toolchain kept under
+`/workspace/companion/toolchain/`. That folder sits inside the Companion project folder, but **Phobos
+Tournament '99 depends on it**, so disk cleanups must not delete it. It was deleted by mistake on
+2026-12-23 and restored the same day from Adoptium and Google (checksums verified).
+
+| Component | Path |
+| --- | --- |
+| JDK 17 (Temurin 17.0.21+9) | `/workspace/companion/toolchain/jdk/jdk-17.0.21+9` |
+| Android SDK build-tools 35.0.0 | `/workspace/companion/toolchain/android-sdk/build-tools/35.0.0` |
+| Android platform 34 (`android.jar`) | `/workspace/companion/toolchain/android-sdk/platforms/android-34` |
+
+Build with these paths (about 600 MB in total; no NDK, emulator or system images are needed):
+
+```bash
+export JAVA_HOME=/workspace/companion/toolchain/jdk/jdk-17.0.21+9
+export PATH="$JAVA_HOME/bin:$PATH"   # apksigner needs java on PATH
+export BUILD_TOOLS=/workspace/companion/toolchain/android-sdk/build-tools/35.0.0
+export ANDROID_JAR=/workspace/companion/toolchain/android-sdk/platforms/android-34/android.jar
+KS_PASS="$(sed -n 's/^password=//p' signing/KEYSTORE_PASSWORD.txt)" VERSION=2.4.0 \
+  OUT_DIR=/some/scratch/dir android/build-apk.sh
+```
+
+If the folder is missing, restore it from the official downloads: Temurin
+`OpenJDK17U-jdk_x64_linux_hotspot_17.0.21_9.tar.gz` (Adoptium), plus
+`https://dl.google.com/android/repository/build-tools_r35_linux.zip` and
+`https://dl.google.com/android/repository/platform-34-ext7_r03.zip` (Google).
+The script's built-in defaults point at `/workspace/lillith-unmod-chat-tools`, which belongs to another
+project; pass the variables above instead of relying on the defaults.
+Set `OUT_DIR` to a scratch folder when testing so a released APK in `releases/` is not overwritten.
+
 ## Build
 
 ```bash

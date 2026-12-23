@@ -179,3 +179,7 @@ If you deploy under a subpath, confirm the script URL and any future local asset
 ## Contributing
 
 See [CONTRIBUTING.md](../CONTRIBUTING.md). Changes should include a manual test note describing which modes, maps, and devices were exercised.
+
+## Android build toolchain
+
+The APK build (`android/build-apk.sh`) uses the JDK and Android SDK under `/workspace/companion/toolchain/` on the shared build machine. Do not delete that folder during disk cleanup. See `android/README.md`, section "Build toolchain on the shared build machine".
