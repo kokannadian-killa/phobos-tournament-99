@@ -2,21 +2,22 @@
                         P H O B O S   T O U R N A M E N T   ' 9 9
 ================================================================================
 
-  Version 2.3.0 - 2028-Ready Edition (Hosted Online Multiplayer, Matchmaking, 5 Maps)
+  Version 2.4.0 - 2028-Ready Edition (Online Multiplayer, Matchmaking, 5 Maps, Branding)
 
   Copyright (c) 2026 Kaine Mathew Couture
   All Rights Reserved. Proprietary license (see LICENSE and section 19)
 
   Repository      : https://github.com/kokannadian-killa/phobos-tournament-99
-  Latest release  : https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.3.0
+  Latest release  : https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.4.0
   Android package : com.kokannadian.phobos99 (Android 7.0 / API 24 and newer)
 
 
 CONTENTS
 --------------------------------------------------------------------------------
    1. Overview
-   2. v2.2.0 Highlights
-   3. v2.1.0 Highlights
+   2. v2.4.0 Highlights
+   3. v2.2.0 Highlights
+   4. v2.1.0 Highlights
    4. Maps and Arena Variants
    5. Game Modes, Difficulty, Gore, and Mutators
    6. Weapons and Combat
@@ -55,7 +56,42 @@ game itself. The Android app wraps the offline copy of the game in "web/"
 inside a native full-screen WebView.
 
 
-2. V2.2.0 HIGHLIGHTS
+2. V2.4.0 HIGHLIGHTS - GLADIATOR ICON, EH-I STUDIOS BRANDING, ITCH.IO KIT
+--------------------------------------------------------------------------------
+  - New gladiator visor icon: split cyan/molten-amber gladiator helmet as the
+    Android launcher icon at all 5 densities (mdpi to xxxhdpi, square and
+    round), the browser favicon (embedded WebP), the PWA manifest icons
+    (web/icons/), and docs/screenshots/icon-master.png.
+  - EH-i STUDIOS badge: "EH-i STUDIOS * BY KAINECOUTURE" at the top of the
+    title screen.
+  - LIFECRAFT.WORLD buttons link to https://lifecraft.world from the title
+    screen, pause menu, and end screen. They open in a new tab in the browser;
+    in the Android app they open in the phone's external browser.
+  - itch.io buttons ("* EH-i STUDIOS ON ITCH.IO") link to the EH-i STUDIOS
+    itch.io profile, https://eh-istudios.itch.io, from the title screen and
+    the end screen. (No Phobos '99 game page exists on itch.io yet, so the
+    buttons go to the profile.)
+  - Ko-fi tips buttons ("TIP ON KO-FI") link to
+    https://ko-fi.com/ko_kannadian from the title screen, pause menu, and
+    end screen.
+  - All studio links are controlled from one place, window.BRAND_LINKS
+    (lifecraft, itch, kofi) near the end of index.html and web/index.html.
+    A link whose entry is empty is hidden. In the Android app, all three
+    links open in the phone's external browser.
+  - itch.io kit in store/itch/: ITCH_IO_LISTING.md, cover_630x500.png,
+    icon_512x512.png, the self-contained browser build phobos_99_itch_kit.zip,
+    and the standalone PC bundle phobos_99_goty.zip.
+  - Phone landscape fix: in online matches the temporary "CONNECTED TO ROOM"
+    kill-feed message now sits below the top button row on short landscape
+    screens.
+  - Online server default: on static hosts such as itch.io or GitHub Pages,
+    the online SERVER field no longer guesses a wss:// address on the page's
+    own host; enter your matchmaking server address.
+  - Android versionName 2.4.0, versionCode 6, same package and signing key.
+    Online multiplayer protocol and server unchanged from v2.3.0.
+
+
+3. V2.2.0 HIGHLIGHTS
 ------------------------------------------------------------------------
 
   - Fighter customization ("CUSTOMIZE FIGHTERS" on the title screen):
@@ -438,40 +474,42 @@ Post-match medals
 
 12. ANDROID APK: INSTALL AND UPGRADE
 --------------------------------------------------------------------------------
-  Release      : v2.2.0
-                 https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.2.0
-  File         : PhobosTournament99-v2.2.0.apk
-  Download     : https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.2.0/PhobosTournament99-v2.2.0.apk
-  Size         : 1,627,646 bytes (about 1.6 MB)
+  Release      : v2.4.0
+                 https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.4.0
+  File         : PhobosTournament99-v2.4.0.apk
+  Download     : https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.4.0/PhobosTournament99-v2.4.0.apk
+  Size         : 2,463,459 bytes (about 2.5 MB)
   Package      : com.kokannadian.phobos99
-  Version      : versionName 2.2.0, versionCode 4
+  Version      : versionName 2.4.0, versionCode 6
   SDK          : minSdk 24 (Android 7.0), targetSdk 34
-  Permissions  : VIBRATE only; no INTERNET permission, fully offline
+  Permissions  : VIBRATE, INTERNET, ACCESS_NETWORK_STATE (used only for
+                   online multiplayer and external links; offline play
+                   needs no connection)
   Orientation  : Landscape (sensorLandscape), immersive full-screen
-  SHA-256      : 3ef547a4e8a8b5d9808d553c2191ffaefeed392b9dd33ec888253465c9a8a8f2
+  SHA-256      : 850385a10d142ac973085d3423f92ffdd311f93350a15795f1d63b7a6d7e8015
 
 Install
 
-  1. On the phone, download PhobosTournament99-v2.2.0.apk from the release
+  1. On the phone, download PhobosTournament99-v2.4.0.apk from the release
      page.
   2. Open the downloaded file. If Android asks, allow installs from that
      source (browser or file manager).
   3. Tap Install, then open "Phobos Tournament '99" from the launcher. Turn the
      phone sideways; the game is landscape only.
 
-Upgrade from v1.0.0, v2.0.0, or v2.1.0
+Upgrade from v1.0.0 or any v2.x release
 
-v2.2.0 is signed with the same release key, so installing it over the older
+v2.4.0 is signed with the same release key, so installing it over the older
 version upgrades in place and keeps saved progress. If Android reports a
 signature conflict, the installed copy was signed with a different key;
 uninstall it first (this removes its saves).
 
 Verify the download (optional)
 
-  sha256sum PhobosTournament99-v2.2.0.apk
+  sha256sum PhobosTournament99-v2.4.0.apk
 
   Expected:
-  3ef547a4e8a8b5d9808d553c2191ffaefeed392b9dd33ec888253465c9a8a8f2
+  850385a10d142ac973085d3423f92ffdd311f93350a15795f1d63b7a6d7e8015
 
 Back button in the app
 
@@ -498,3 +536,168 @@ Then open http://localhost:8080/ (desktop) or http://localhost:8080/web/
 (offline mobile build).
 
 PWA: web/ includes manifest.webmanifest and a service worker (sw.js, cache
+"phobos99-v2.4.0") that caches the game and Three.js for offline play. Serve
+web/ over HTTPS or localhost, open it in Chrome or another PWA-capable
+browser, and use "Install app" / "Add to Home screen". Service workers do not
+run from file:// URLs.
+
+
+14. BUILDING THE ANDROID APK FROM SOURCE
+--------------------------------------------------------------------------------
+The wrapper builds without Gradle.
+
+Requirements
+
+  - JDK 17
+  - Android SDK build-tools 34 (aapt2, d8, zipalign, apksigner) and
+    android.jar from platform 34
+
+Set ANDROID_TOOLS to a folder containing jdk-17*, the build-tools folder, and
+the platform folder, or set JAVA_HOME, BUILD_TOOLS, and ANDROID_JAR
+individually.
+
+  # one-time: create a signing key (keep it private and backed up)
+  keytool -genkeypair -keystore signing/phobos99-release.keystore \
+    -alias phobos99 -keyalg RSA -keysize 4096 -validity 10000
+
+  KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> \
+    VERSION=2.4.0 android/build-apk.sh
+
+The script copies web/ into the APK assets, compiles, aligns, signs (v1/v2/v3),
+verifies, and writes releases/PhobosTournament99-v<VERSION>.apk. The script's
+default VERSION is 2.0.0, so pass VERSION=2.4.0 for the current release.
+
+Keystore backup warning: the release keystore
+(signing/phobos99-release.keystore) and its password are excluded from Git.
+Keep a private backup. Android only installs an update over an existing
+install if it is signed with the same key; losing the key means future builds
+cannot upgrade existing installs.
+
+GitHub Actions: .github/workflows/android-apk.yml runs on pushes and pull
+requests to main. It checks that the offline web bundle and local Three.js are
+present and that the bundle has no CDN reference, builds a debug-signed APK
+with a temporary CI key, and uploads it as the "PhobosTournament99-ci-apk"
+artifact. CI builds are not signed with the release key.
+
+See android/README.md for wrapper details.
+
+
+15. TECH STACK
+--------------------------------------------------------------------------------
+  - HTML, CSS, and vanilla JavaScript in one file per build.
+  - Three.js r128 for WebGL rendering (bundled locally).
+  - Canvas 2D for procedural textures, sprites, and the weapon overlay; WebP
+    art assets embedded in the HTML.
+  - Web Audio API for synthesized music, sound effects, and foley.
+  - Web Speech API (browser) and native Android TextToSpeech (app) for
+    announcer lines.
+  - localStorage for saves, settings, and records.
+  - Pointer Lock, Device Orientation, touch events, and the Gamepad API for
+    input.
+  - Service worker and web manifest for offline PWA use.
+  - Native Android WebView wrapper in Java (no AndroidX, no Gradle).
+
+
+16. REPOSITORY LAYOUT
+--------------------------------------------------------------------------------
+  .
+  |-- index.html                  Desktop browser build of the game
+  |-- README.md                   Project README (Markdown)
+  |-- README.txt                  This file (plain text)
+  |-- LICENSE                     All Rights Reserved - Proprietary License,
+  |                               Copyright (c) 2026 Kaine Mathew Couture
+  |-- CHANGELOG.md                Version history
+  |-- CONTRIBUTING.md             Contribution guidance
+  |-- DISCLAIMER.md               Trademark, copyright, and third-party notice
+  |-- store/itch/                 itch.io listing, cover, icon, browser
+                                  build and PC bundle zips
+  |-- server/                     Self-hostable online matchmaking
+                                  server (Node.js + WebSocket)
+  |-- docs/
+  |   |-- ARCHITECTURE.md         Rendering, state, and system design
+  |   |-- CONTROLS.md             Keyboard, mouse, touch, and tilt reference
+  |   |-- DEVELOPMENT.md          Local workflow, tuning, and extension guide
+  |   |-- GAMEPLAY.md             Modes, maps, enemies, weapons, and scoring
+  |   +-- screenshots/            Title, gameplay, pause screenshots and
+  |                               icon master
+  |-- web/                        Offline mobile build bundled by the Android
+  |   |                           app
+  |   |-- index.html
+  |   |-- manifest.webmanifest    PWA manifest
+  |   |-- sw.js                   PWA service worker
+  |   +-- vendor/three.min.js     Three.js r128 (MIT)
+  |-- android/                    Android WebView wrapper and no-Gradle build
+  |   |-- AndroidManifest.xml     script
+  |   |-- build-apk.sh
+  |   |-- README.md
+  |   |-- res/
+  |   +-- src/com/kokannadian/phobos99/MainActivity.java
+  +-- .github/
+      |-- workflows/android-apk.yml   CI build and verification of the APK
+      |-- ISSUE_TEMPLATE/
+      +-- PULL_REQUEST_TEMPLATE.md
+
+The releases/, signing/, and originals/ folders are local working folders and
+are excluded from Git by .gitignore. Release APKs are published on the GitHub
+Releases page.
+
+
+17. DOCUMENTATION
+--------------------------------------------------------------------------------
+  Gameplay guide      docs/GAMEPLAY.md      Modes, maps, enemies, weapons,
+                                            pickups, scoring, saves
+  Controls reference  docs/CONTROLS.md      Keyboard, mouse, touch, and tilt
+  Architecture        docs/ARCHITECTURE.md  How the single-file game is
+                                            organized and rendered
+  Development guide   docs/DEVELOPMENT.md   Running locally, tuning, adding
+                                            content, testing
+  Changelog           CHANGELOG.md          Version history
+
+Note: some files under docs/ were written for the original three-map build and
+do not yet describe every v2.x feature (5 maps, customization,
+online multiplayer); this README reflects v2.4.0.
+
+
+18. KNOWN CONSTRAINTS
+--------------------------------------------------------------------------------
+  - Pointer lock behavior varies by browser; moving or dragging the mouse also
+    aims when pointer lock is unavailable.
+  - Browser speech-synthesis voices depend on the operating system and
+    browser.
+  - iOS may require an explicit permission prompt before tilt controls work.
+  - Save data, settings, and records are per browser or app and per origin.
+    Clearing site data or app storage removes them.
+  - Local split-screen is designed for keyboard and mouse; touch controls
+    drive Player 1.
+  - There is no online multiplayer.
+
+
+19. LICENSE, THIRD-PARTY ATTRIBUTIONS, AND DISCLAIMER
+--------------------------------------------------------------------------------
+  Copyright  : Copyright (c) 2026 Kaine Mathew Couture. All rights reserved.
+  License    : All Rights Reserved - Proprietary License (see LICENSE)
+
+All original source code, scripts, assets, user interface, audio, and
+documentation in this project are the proprietary property of Kaine Mathew
+Couture. They may not be copied, modified, distributed, sublicensed, or used,
+commercially or non-commercially, without prior written permission from Kaine
+Mathew Couture. Downloading and playing the official Android APK for personal,
+non-commercial use is permitted.
+
+Earlier versions of this repository were published with an MIT License notice.
+Replacing it does not revoke permissions the MIT License granted for copies
+obtained while it applied to them.
+
+Third-party software: Three.js r128 (web/vendor/three.min.js),
+Copyright 2010-2021 Three.js Authors, MIT License.
+
+Disclaimer: This is a fan-made tribute. Doom and Unreal Tournament are
+trademarks of their respective owners. The project uses original procedural
+art and synthesized audio and is not affiliated with or endorsed by id
+Software, Bethesda, Epic Games, or Digital Extremes. Nothing in this
+repository grants rights to Doom, Unreal Tournament, or other third-party
+intellectual property. See DISCLAIMER.md.
+
+================================================================================
+  Copyright (c) 2026 Kaine Mathew Couture - All rights reserved
+================================================================================

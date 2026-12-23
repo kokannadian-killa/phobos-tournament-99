@@ -50,7 +50,7 @@ Difficulty multiplies enemy health and damage. Enemy speed and fire rate do not 
 - Layout: opposing catwalks, twin sniper towers, and void gaps
 - Hazard type: void
 
-All three maps are unlocked from the start. Selecting a map on the title screen rebuilds the arena immediately.
+All five maps are unlocked from the start. Selecting a map on the title screen rebuilds the arena immediately.
 
 ## Enemies
 

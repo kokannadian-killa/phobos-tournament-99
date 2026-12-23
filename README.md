@@ -1,21 +1,23 @@
 # PHOBOS TOURNAMENT '99
 
-**Version 2.3.0 - 2028-Ready Edition (Hosted Online Multiplayer, Matchmaking, 5 Maps, Fighter Customization)**
+**Version 2.4.0 - 2028-Ready Edition (Online Multiplayer, Matchmaking, 5 Maps, Fighter Customization, EH-i STUDIOS Branding)**
 
 Copyright (c) 2026 Kaine Mathew Couture. All Rights Reserved. Proprietary license; see [LICENSE](LICENSE).
 
 A single-file browser arena shooter that blends Doom-style monsters with Unreal Tournament '99 presentation. Five textured maps, three atmospheric arena variants, local two-player split-screen, six weapons, fighter customization (callsigns, skins, colors, class perks, starting weapons), UT99 mutators, procedural audio, and a save system, all in one HTML file, plus a signed, fully offline Android APK.
 
 - **Repository:** https://github.com/kokannadian-killa/phobos-tournament-99
-- **Latest release:** [v2.3.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.3.0) (`PhobosTournament99-v2.3.0.apk`)
+- **Latest release:** [v2.4.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.4.0) (`PhobosTournament99-v2.4.0.apk`, plus `phobos_99_itch_kit.zip` and `phobos_99_goty.zip`)
 - **Android package:** `com.kokannadian.phobos99` (Android 7.0 / API 24 and newer)
 
-<p align="center"><img src="docs/screenshots/screenshot-title.png" alt="Title screen with map, arena variant, mode, difficulty, gore, and mutator selectors" width="720"></p>
+<p align="center"><img src="docs/screenshots/screenshot-title.png" alt="Title screen with the EH-i STUDIOS badge, LIFECRAFT.WORLD, itch.io and Ko-fi links, map, arena variant, mode, difficulty, gore, and mutator selectors" width="720"></p>
 
 ## Table of contents
 
 1. [Overview](#overview)
-2. [v2.2.0 highlights](#v220-highlights)
+2. [v2.4.0 highlights](#v240-highlights---gladiator-icon-eh-i-studios-branding-itchio-kit)
+   - [v2.3.0 highlights](#v230-highlights--online-multiplayer--matchmaking)
+   - [v2.2.0 highlights](#v220-highlights)
    - [v2.1.0 highlights](#v210-highlights)
 3. [Maps and arena variants](#maps-and-arena-variants)
 4. [Game modes, difficulty, gore, and mutators](#game-modes-difficulty-gore-and-mutators)
@@ -40,6 +42,19 @@ A single-file browser arena shooter that blends Doom-style monsters with Unreal 
 Phobos Tournament '99 is an arena FPS played in first person. In solo and co-op you fight waves of Doom-inspired monsters and UT-style bots until you reach the map's frag target; the exit portal then unlocks and you step through it to clear the map. In 2P versus, two players fight each other on a split screen and the first to 10 frags wins.
 
 The whole game is plain HTML, CSS, and JavaScript with Three.js for WebGL rendering. There is no build step, package manager, or asset pipeline for the game itself. The Android app wraps the offline copy of the game in `web/` inside a native full-screen WebView.
+
+## v2.4.0 highlights - Gladiator Icon, EH-i STUDIOS Branding, itch.io Kit
+
+- **New gladiator visor icon:** the split cyan/molten-amber gladiator helmet is now the Android launcher icon at all 5 densities (mdpi to xxxhdpi, square and round), the browser favicon (embedded WebP), the PWA manifest icons (`web/icons/`), and `docs/screenshots/icon-master.png`.
+- **EH-i STUDIOS badge:** "EH-i STUDIOS • BY KAINECOUTURE" appears at the top of the title screen.
+- **LIFECRAFT.WORLD buttons** link to https://lifecraft.world from the title screen, pause menu, and end screen. Links open in a new tab in the browser; in the Android app they open in the phone's external browser, and the game stays loaded.
+- **itch.io buttons** ("★ EH-i STUDIOS ON ITCH.IO") link to the EH-i STUDIOS itch.io profile, https://eh-istudios.itch.io, from the title screen and the end screen. (No Phobos '99 game page exists on itch.io yet, so the buttons go to the profile.)
+- **Ko-fi tips buttons** ("☕ TIP ON KO-FI") link to https://ko-fi.com/ko_kannadian from the title screen, pause menu, and end screen.
+- All studio links are controlled from one place, `window.BRAND_LINKS` (`lifecraft`, `itch`, `kofi`) near the end of `index.html` / `web/index.html`. A link whose entry is empty is hidden. In the Android app, all three links open in the phone's external browser.
+- **itch.io kit** in [`store/itch/`](store/itch/): `ITCH_IO_LISTING.md` (store setup, pricing suggestions, description), `cover_630x500.png`, `icon_512x512.png`, the self-contained browser build `phobos_99_itch_kit.zip`, and the standalone PC bundle `phobos_99_goty.zip`.
+- **Phone landscape fix:** in online matches the temporary "CONNECTED TO ROOM ..." kill-feed message now sits below the top button row on short landscape screens instead of overlapping it.
+- **Online server default:** on static hosts such as itch.io or GitHub Pages, the online SERVER field no longer guesses a `wss://` address on the page's own host; enter your matchmaking server address.
+- Android `versionName 2.4.0`, `versionCode 6`, same package and signing key, so it upgrades v2.x in place. The online multiplayer protocol and server are unchanged from v2.3.0.
 
 ## v2.3.0 highlights — Online Multiplayer & Matchmaking
 
@@ -317,29 +332,29 @@ When a map is cleared faster than the stored best time for that map (or for the 
 
 | Item | Value |
 | --- | --- |
-| Release | [v2.2.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.2.0) |
-| File | [`PhobosTournament99-v2.2.0.apk`](https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.2.0/PhobosTournament99-v2.2.0.apk) |
-| Size | 1,627,646 bytes (about 1.6 MB) |
+| Release | [v2.4.0](https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.4.0) |
+| File | [`PhobosTournament99-v2.4.0.apk`](https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.4.0/PhobosTournament99-v2.4.0.apk) |
+| Size | 2,463,459 bytes (about 2.5 MB; larger mainly because of the detailed gladiator launcher icons) |
 | Package | `com.kokannadian.phobos99` |
-| Version | `versionName 2.2.0`, `versionCode 4` |
+| Version | `versionName 2.4.0`, `versionCode 6` |
 | SDK | `minSdk 24` (Android 7.0), `targetSdk 34` |
-| Permissions | `VIBRATE` only; no INTERNET permission, fully offline |
+| Permissions | `VIBRATE`, `INTERNET`, `ACCESS_NETWORK_STATE` (internet is used only for online multiplayer and for opening the LIFECRAFT.WORLD, itch.io and Ko-fi links in the browser; offline play needs no connection) |
 | Orientation | Landscape (`sensorLandscape`), immersive full-screen |
-| SHA-256 | `3ef547a4e8a8b5d9808d553c2191ffaefeed392b9dd33ec888253465c9a8a8f2` |
+| SHA-256 | `850385a10d142ac973085d3423f92ffdd311f93350a15795f1d63b7a6d7e8015` |
 
 **Install**
 
-1. On the phone, download `PhobosTournament99-v2.2.0.apk` from the release page.
+1. On the phone, download `PhobosTournament99-v2.4.0.apk` from the release page.
 2. Open the downloaded file. If Android asks, allow installs from that source (browser or file manager).
 3. Tap Install, then open **PHOBOS TOURNAMENT '99** from the launcher. Turn the phone sideways; the game is landscape only.
 
-**Upgrade from v1.0.0, v2.0.0, or v2.1.0:** v2.2.0 is signed with the same release key, so installing it over the older version upgrades in place and keeps saved progress. If Android reports a signature conflict, the installed copy was signed with a different key; uninstall it first (this removes its saves).
+**Upgrade from v1.0.0 or any v2.x release:** v2.4.0 is signed with the same release key, so installing it over the older version upgrades in place and keeps saved progress. If Android reports a signature conflict, the installed copy was signed with a different key; uninstall it first (this removes its saves).
 
 **Verify the download (optional):**
 
 ```bash
-sha256sum PhobosTournament99-v2.2.0.apk
-# expected: 3ef547a4e8a8b5d9808d553c2191ffaefeed392b9dd33ec888253465c9a8a8f2
+sha256sum PhobosTournament99-v2.4.0.apk
+# expected: 850385a10d142ac973085d3423f92ffdd311f93350a15795f1d63b7a6d7e8015
 ```
 
 **Back button in the app:** during a match it pauses; on the pause screen it resumes; on the end-of-match screen it returns to the main menu; on the main menu, press Back twice within 2 seconds to exit. If the fighter customization screen is open, Back closes it without saving. The match pauses automatically when the app goes to the background. Bluetooth and USB gamepads work in the app.
@@ -358,7 +373,7 @@ python3 -m http.server 8080
 
 Then open `http://localhost:8080/` (desktop) or `http://localhost:8080/web/` (offline mobile build).
 
-**PWA:** `web/` includes `manifest.webmanifest` and a service worker (`sw.js`, cache `phobos99-v2.2.0`) that caches the game and Three.js for offline play. Serve `web/` over HTTPS or localhost, open it in Chrome or another PWA-capable browser, and use **Install app** / **Add to Home screen**. Service workers do not run from `file://` URLs.
+**PWA:** `web/` includes `manifest.webmanifest` and a service worker (`sw.js`, cache `phobos99-v2.4.0`) that caches the game and Three.js for offline play. Serve `web/` over HTTPS or localhost, open it in Chrome or another PWA-capable browser, and use **Install app** / **Add to Home screen**. Service workers do not run from `file://` URLs.
 
 ## Building the Android APK from source
 
@@ -376,10 +391,10 @@ Set `ANDROID_TOOLS` to a folder containing `jdk-17*`, the build-tools folder, an
 keytool -genkeypair -keystore signing/phobos99-release.keystore -alias phobos99 \
   -keyalg RSA -keysize 4096 -validity 10000
 
-KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> VERSION=2.2.0 android/build-apk.sh
+KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> VERSION=2.4.0 android/build-apk.sh
 ```
 
-The script copies `web/` into the APK assets, compiles, aligns, signs (v1/v2/v3), verifies, and writes `releases/PhobosTournament99-v<VERSION>.apk`. The script's default `VERSION` is `2.0.0`, so pass `VERSION=2.1.0` for the current release.
+The script copies `web/` into the APK assets, compiles, aligns, signs (v1/v2/v3), verifies, and writes `releases/PhobosTournament99-v<VERSION>.apk`. The script's default `VERSION` is `2.0.0`, so pass `VERSION=2.4.0` for the current release.
 
 **Keystore backup warning:** the release keystore (`signing/phobos99-release.keystore`) and its password are excluded from Git. Keep a private backup. Android only installs an update over an existing install if it is signed with the same key; losing the key means future builds cannot upgrade existing installs.
 
@@ -410,6 +425,8 @@ See [android/README.md](android/README.md) for wrapper details.
 |-- CHANGELOG.md                Version history
 |-- CONTRIBUTING.md             Contribution guidance
 |-- DISCLAIMER.md               Trademark, copyright, and third-party notice
+|-- store/itch/                 itch.io listing, cover, icon, browser build and PC bundle zips
+|-- server/                     Self-hostable online matchmaking server (Node.js + WebSocket)
 |-- docs/
 |   |-- ARCHITECTURE.md         Rendering, state, and system design
 |   |-- CONTROLS.md             Keyboard, mouse, touch, and tilt reference
@@ -443,7 +460,7 @@ The `releases/`, `signing/`, and `originals/` folders are local working folders 
 - [Development guide](docs/DEVELOPMENT.md): running locally, tuning values, adding content, testing.
 - [Changelog](CHANGELOG.md): version history.
 
-Note: some files under `docs/` were written for the original three-map build and do not yet describe every v2.x feature; this README reflects v2.2.0.
+Note: some files under `docs/` were written for the original three-map build and do not yet describe every v2.x feature (5 maps, customization, online multiplayer); this README reflects v2.4.0.
 
 ## Known constraints
 

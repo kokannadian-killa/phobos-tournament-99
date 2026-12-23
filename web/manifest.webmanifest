@@ -1,11 +1,14 @@
 {
   "name": "PHOBOS TOURNAMENT '99",
   "short_name": "Phobos '99",
-  "description": "Doom × Unreal Tournament GOTY offline 3D arena FPS with 3 maps, 2P split-screen, mutators, gamepad, and mobile touch controls.",
+  "description": "Doom × Unreal Tournament GOTY arena FPS with 5 maps, 3 arena variants, 2P split-screen, online multiplayer & matchmaking, mutators, gamepad, and mobile touch controls. By EH-i STUDIOS (KaineCouture).",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#070506",
   "theme_color": "#0a0709",
-  "icons": []
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
 }

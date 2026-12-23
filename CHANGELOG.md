@@ -10,6 +10,29 @@ All notable changes to this project are documented here.
 - **Documentation:** Added a detailed README.md and a plain-text README.txt for v2.1.0, updated DISCLAIMER.md to the proprietary license, and updated android/README.md for v2.1.0 (VIBRATE permission only, offline native TextToSpeech and haptics bridge, PhobosTournament99-v2.1.0.apk).
 - **`.gitignore`:** Hardened to ignore OS and editor junk, `.env` and secret files, signing keys and keystores (`signing/`, `*.keystore`, `*.jks`, `*.p12`, `*.pem`, `*.key`, password files), Android/Gradle build intermediates and outputs (`android/apkbuild/`, `.gradle/`, `*.apk`, `*.aab`, `*.idsig`), `releases/`, `originals/`, and logs/temp files.
 
+## [2.4.0] - 2026-12-23
+
+### Added
+
+- **Gladiator visor icon:** split cyan/molten-amber gladiator helmet as the Android launcher icon at all 5 densities (mdpi to xxxhdpi, square and round), the browser favicon (embedded WebP), the PWA manifest icons (`web/icons/`), and `docs/screenshots/icon-master.png`.
+- **EH-i STUDIOS badge:** "EH-i STUDIOS • BY KAINECOUTURE" at the top of the title screen.
+- **Studio links** on the title, pause and end screens, controlled from one place, `window.BRAND_LINKS` near the end of `index.html` / `web/index.html`:
+  - LIFECRAFT.WORLD buttons link to https://lifecraft.world from the title screen, pause menu and end screen.
+  - "★ EH-i STUDIOS ON ITCH.IO" buttons link to the EH-i STUDIOS itch.io profile, https://eh-istudios.itch.io, from the title and end screens. No Phobos '99 game page exists on itch.io yet, so the buttons go to the profile.
+  - "☕ TIP ON KO-FI" buttons link to https://ko-fi.com/ko_kannadian from the title screen, pause menu and end screen.
+  - Links open in a new tab in the browser. In the Android app they open in the phone's external browser.
+- **itch.io kit** in `store/itch/`: `ITCH_IO_LISTING.md`, `cover_630x500.png`, `icon_512x512.png`, plus the browser build `phobos_99_itch_kit.zip` and the standalone PC bundle `phobos_99_goty.zip` attached to the release.
+
+### Changed
+
+- **Android wrapper (`versionName 2.4.0`, `versionCode 6`):** `target="_blank"` links (multiple windows enabled, handled in `onCreateWindow`) and any other navigation away from the bundled game (`shouldOverrideUrlLoading`) open http/https links in the external browser. Local asset loading and online WebSocket play are unchanged. Same package and signing key.
+- **Online server default:** on static hosts such as itch.io or GitHub Pages, the online SERVER field no longer guesses a `wss://` address on the page's own host.
+- **Service Worker:** cache version bumped to `phobos99-v2.4.0`.
+
+### Fixed
+
+- **Phone landscape:** in online matches the temporary "CONNECTED TO ROOM ..." kill-feed message now sits below the top button row on short landscape screens instead of overlapping it.
+
 ## [2.3.0] - 2026-12-17
 
 ### Added
