@@ -1,4 +1,4 @@
-# Phobos Tournament '99 — Matchmaking & Online Server (v2.4.1)
+# Phobos Tournament '99 — Matchmaking & Online Server (v2.4.2)
 
 Lightweight, self-hostable Node.js + WebSocket matchmaking and real-time game server for **Phobos Tournament '99**.
 
@@ -54,4 +54,16 @@ Android WebView and HTTPS web pages require **`wss://`** (TLS) for internet serv
 - **Fly.io**: Run `fly launch` inside `server/` (uses the included `Dockerfile`, port `8787`) for `wss://<your-app>.fly.dev`.
 - **Own VPS (Caddy / Nginx)**: Run `npm start` behind Caddy or Nginx with a Let's Encrypt certificate forwarding WebSocket upgrades (`Upgrade` / `Connection`) to `127.0.0.1:8787`.
 
-Once deployed, players open **ONLINE MULTIPLAYER** in Phobos '99, paste `wss://<your-host>` into the Server Address box, and click **CONNECT** (saved automatically for future launches).
+### Hosted server (live)
+
+The official server runs on Render's free plan:
+
+- HTTPS: `https://phobos99-matchmaker.onrender.com` (health check `/health`)
+- WebSocket: `wss://phobos99-matchmaker.onrender.com`
+- Settings: Root Directory `server`, Build `npm install`, Start `npm start`, health check `/health`, region Oregon, environment variable `MAX_PER_IP=200`.
+
+Since v2.4.2 the game uses this address by default and connects when the online screen opens. A free Render server sleeps after 15 idle minutes and takes about a minute to wake; the game then shows "Waking the server, this can take about a minute. Retrying automatically..." and retries for up to 90 seconds.
+
+`MAX_PER_IP` is raised to 200 (the same as `MAX_CLIENTS`) because connections arrive through Render's proxy and can share one counted IP. The global limit of 200 connections and the per-connection message rate limits still apply.
+
+Players who host their own server can type its address in the SERVER field on the online screen (saved for future launches), for example `wss://<your-host>`.

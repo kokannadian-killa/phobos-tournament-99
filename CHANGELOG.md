@@ -10,6 +10,23 @@ All notable changes to this project are documented here.
 - **Documentation:** Added a detailed README.md and a plain-text README.txt for v2.1.0, updated DISCLAIMER.md to the proprietary license, and updated android/README.md for v2.1.0 (VIBRATE permission only, offline native TextToSpeech and haptics bridge, PhobosTournament99-v2.1.0.apk).
 - **`.gitignore`:** Hardened to ignore OS and editor junk, `.env` and secret files, signing keys and keystores (`signing/`, `*.keystore`, `*.jks`, `*.p12`, `*.pem`, `*.key`, password files), Android/Gradle build intermediates and outputs (`android/apkbuild/`, `.gradle/`, `*.apk`, `*.aab`, `*.idsig`), `releases/`, `originals/`, and logs/temp files.
 
+## [2.4.2] - 2026-12-23
+
+Hosted online play: the game now connects to the hosted matchmaking server by itself.
+
+### Added
+
+- **Hosted server:** the matchmaking server runs on Render's free plan at `https://phobos99-matchmaker.onrender.com` (`wss://phobos99-matchmaker.onrender.com`). It is set as the default server in one constant, `DEFAULT_ONLINE_SERVER`, in `index.html` and `web/index.html`.
+- **Automatic connect:** opening ONLINE MULTIPLAYER connects to the chosen server, so players do not have to type an address or press CONNECT.
+- **Waking a sleeping server:** a free Render server sleeps after 15 idle minutes and takes about a minute to wake. If the hosted server does not answer within 3 seconds, the online screen shows "Waking the server, this can take about a minute. Retrying automatically..." and keeps retrying for up to 90 seconds instead of showing an error.
+
+### Changed
+
+- **Saved addresses:** an address the player saved is still used, and the SERVER field stays editable for people who host their own server. In the Android app and on static hosts (itch.io, GitHub Pages), the old prefilled default `ws://127.0.0.1:8787` saved by v2.4.1 or earlier is treated as not saved, so those players move to the hosted server. Any other saved address is kept.
+- **Render setting:** `MAX_PER_IP=200` on the hosted server, because players reach it through Render's proxy and can share one counted IP.
+- **Versions:** Android `versionName 2.4.2`, `versionCode 8`; server `VERSION` 2.4.2; page titles and service worker cache `phobos99-v2.4.2`.
+- **Release files:** v2.4.2 attaches `PhobosTournament99-v2.4.2.apk` and `phobos_99_itch_kit.zip`.
+
 ## [2.4.1] - 2026-12-23
 
 Online multiplayer fixes for the matchmaking server and the online client (pull request #1, corrected before release).

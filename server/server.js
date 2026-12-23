@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Phobos Tournament '99 - Matchmaking & Real-Time Game Server (v2.4.1)
+ * Phobos Tournament '99 - Matchmaking & Real-Time Game Server (v2.4.2)
  * Copyright (c) 2026 Kaine Mathew Couture. All Rights Reserved.
  */
 
@@ -9,7 +9,7 @@ const http = require('http');
 const crypto = require('crypto');
 const { WebSocketServer, WebSocket } = require('ws');
 
-const VERSION = '2.4.1';
+const VERSION = '2.4.2';
 const PORT = parseInt(process.env.PORT || '8787', 10);
 const HOST = process.env.HOST || '0.0.0.0';
 const MAX_CLIENTS = parseInt(process.env.MAX_CLIENTS || '200', 10);
