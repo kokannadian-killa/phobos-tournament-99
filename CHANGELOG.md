@@ -2,13 +2,32 @@
 
 All notable changes to this project are documented here.
 
-## [Unreleased] - Documentation and licensing
+## [Unreleased]
 
 ### Changed
 
 - **License:** Replaced the MIT License with an **All Rights Reserved - Proprietary License**, Copyright (c) 2026 Kaine Mathew Couture. The bundled Three.js r128 MIT attribution and the trademark disclaimer are kept.
 - **Documentation:** Added a detailed README.md and a plain-text README.txt for v2.1.0, updated DISCLAIMER.md to the proprietary license, and updated android/README.md for v2.1.0 (VIBRATE permission only, offline native TextToSpeech and haptics bridge, PhobosTournament99-v2.1.0.apk).
 - **`.gitignore`:** Hardened to ignore OS and editor junk, `.env` and secret files, signing keys and keystores (`signing/`, `*.keystore`, `*.jks`, `*.p12`, `*.pem`, `*.key`, password files), Android/Gradle build intermediates and outputs (`android/apkbuild/`, `.gradle/`, `*.apk`, `*.aab`, `*.idsig`), `releases/`, `originals/`, and logs/temp files.
+
+## [2.4.1] - 2026-12-23
+
+Online multiplayer fixes for the matchmaking server and the online client (pull request #1, corrected before release).
+
+### Fixed
+
+- **Host disconnect slot and winner:** when the host leaves during an online match, the remaining player (previously slot 2) is moved to slot 1 together with its ready, rematch and combat state, and the `room_update` tells the client its new slot. The client applies that slot in both `index.html` and `web/index.html`. The forfeit winner is now reported as slot 1 (v2.4.0 reported slot 2).
+- **Redeemer splash damage:** v2.4.0 capped every online hit at 150, which cut the Redeemer (BFG) splash from up to 167 down to 150. The full splash is now applied.
+- **Quick-match queue:** players are only removed from the queue after a room is successfully allocated.
+- **Duplicate join:** joining the room you are already in returns the current room instead of an error.
+
+### Changed
+
+- **Pickup validation:** a pickup claim is relayed to the opponent only once per pickup within 14.5 s (pickups respawn after 15 s), so duplicate claims are ignored. Unknown pickup types and indexes outside the 11 pickups the game places (0-10) are rejected. All pickup types the game uses, including ammo and the Damage Amp, are still relayed, and locks are cleared when a match starts.
+- **Damage limit:** hits up to 334 are accepted in full. That is the largest legitimate hit, the Redeemer splash of 167, with a x2 Damage Amp margin. Values above 334 are rejected instead of being reduced to 150.
+- **Perk speeds:** server values for Tank (0.92) and Runner (1.18) now match the game.
+- **Proxy IPs:** `X-Forwarded-For` is only used when `TRUST_PROXY=1` and the socket IP is listed in `TRUSTED_PROXY_IPS`.
+- **Versions:** Android `versionName 2.4.1`, `versionCode 7`; server `VERSION` 2.4.1 (was 2.3.0); page titles and service worker cache `phobos99-v2.4.1`.
 
 ## [2.4.0] - 2026-12-23
 

@@ -1,6 +1,6 @@
 {
   "name": "phobos99-matchmaker",
-  "version": "2.3.0",
+  "version": "2.4.1",
   "description": "Self-hostable matchmaking and real-time relay server for Phobos Tournament '99",
   "main": "server.js",
   "scripts": {

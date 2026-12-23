@@ -41,7 +41,7 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * WebView wrapper for PHOBOS TOURNAMENT '99 (v2.4.0 - Offline + Hosted Online Multiplayer, EH-i STUDIOS branding).
+ * WebView wrapper for PHOBOS TOURNAMENT '99 (v2.4.1 - Offline + Hosted Online Multiplayer, EH-i STUDIOS branding).
  * Serves assets/www from https://appassets.androidplatform.net/ with optional WebSocket online multiplayer (prefers wss://),
  * exposes both window.PhobosNative (TTS announcer + typed haptics) and window.AndroidBridge (vibrate),
  * and supports API 30+ WindowInsetsController, API 33+ Predictive Back, and double-back-to-exit.

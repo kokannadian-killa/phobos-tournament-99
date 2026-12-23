@@ -2,39 +2,40 @@
                         P H O B O S   T O U R N A M E N T   ' 9 9
 ================================================================================
 
-  Version 2.4.0 - 2028-Ready Edition (Online Multiplayer, Matchmaking, 5 Maps, Branding)
+  Version 2.4.1 - 2028-Ready Edition (Online Multiplayer, Matchmaking, 5 Maps, Branding)
 
   Copyright (c) 2026 Kaine Mathew Couture
   All Rights Reserved. Proprietary license (see LICENSE and section 19)
 
   Repository      : https://github.com/kokannadian-killa/phobos-tournament-99
-  Latest release  : https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.4.0
+  Latest release  : https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.4.1
   Android package : com.kokannadian.phobos99 (Android 7.0 / API 24 and newer)
 
 
 CONTENTS
 --------------------------------------------------------------------------------
    1. Overview
-   2. v2.4.0 Highlights
-   3. v2.2.0 Highlights
-   4. v2.1.0 Highlights
-   4. Maps and Arena Variants
-   5. Game Modes, Difficulty, Gore, and Mutators
-   6. Weapons and Combat
-   7. Enemies and Pickups
-   8. Controls
-   9. HUD
-   10. Settings
-   11. Audio, Announcer, and Haptics
-   12. Progression, Saves, Records, and Medals
-   13. Android APK: Install and Upgrade
-   14. Running in a Browser and Installing as a PWA
-   15. Building the Android APK from Source
-   16. Tech Stack
-   17. Repository Layout
-   18. Documentation
-   19. Known Constraints
-   20. License, Third-Party Attributions, and Disclaimer
+   2. v2.4.1 Highlights
+   3. v2.4.0 Highlights
+   4. v2.2.0 Highlights
+   5. v2.1.0 Highlights
+   6. Maps and Arena Variants
+   7. Game Modes, Difficulty, Gore, and Mutators
+   8. Weapons and Combat
+   9. Enemies and Pickups
+   10. Controls
+   11. HUD
+   12. Settings
+   13. Audio, Announcer, and Haptics
+   14. Progression, Saves, Records, and Medals
+   15. Android APK: Install and Upgrade
+   16. Running in a Browser and Installing as a PWA
+   17. Building the Android APK from Source
+   18. Tech Stack
+   19. Repository Layout
+   20. Documentation
+   21. Known Constraints
+   22. License, Third-Party Attributions, and Disclaimer
 
 
 1. OVERVIEW
@@ -56,7 +57,31 @@ game itself. The Android app wraps the offline copy of the game in "web/"
 inside a native full-screen WebView.
 
 
-2. V2.4.0 HIGHLIGHTS - GLADIATOR ICON, EH-I STUDIOS BRANDING, ITCH.IO KIT
+2. V2.4.1 HIGHLIGHTS - ONLINE MULTIPLAYER FIXES
+--------------------------------------------------------------------------------
+  - Slot fix after the host leaves: when the host disconnects during an online
+    match, the remaining player is moved to slot 1 on the server and told its
+    new slot, so the forfeit winner and lobby display are correct. The client
+    applies the new slot in both index.html and web/index.html.
+  - Full Redeemer splash: the Redeemer (BFG) splash can deal up to 167, but
+    v2.4.0 capped online hits at 150. It now does full damage.
+  - Damage limit: online hits up to 334 are accepted (the largest legitimate
+    hit, 167, with a x2 Damage Amp margin); higher values are rejected.
+  - Pickups: duplicate claims of the same pickup within 14.5 s (pickups respawn
+    after 15 s), unknown pickup types and invalid pickup indexes are rejected.
+    Every pickup type in the game, including ammo and the Damage Amp, is still
+    relayed to the opponent.
+  - Quick Match and room codes: Quick Match players stay in the queue if a room
+    cannot be allocated, and entering the code of the room you are already in
+    returns that room instead of an error.
+  - Perk speeds: server values for Tank (0.92x) and Runner (1.18x) now match
+    the game.
+  - Proxy IPs: X-Forwarded-For is only trusted when TRUST_PROXY=1 and the
+    connection comes from an IP listed in TRUSTED_PROXY_IPS.
+  - Android versionName 2.4.1, versionCode 7, same package and signing key.
+    The matchmaking server reports version 2.4.1.
+
+3. V2.4.0 HIGHLIGHTS - GLADIATOR ICON, EH-I STUDIOS BRANDING, ITCH.IO KIT
 --------------------------------------------------------------------------------
   - New gladiator visor icon: split cyan/molten-amber gladiator helmet as the
     Android launcher icon at all 5 densities (mdpi to xxxhdpi, square and
@@ -474,13 +499,13 @@ Post-match medals
 
 12. ANDROID APK: INSTALL AND UPGRADE
 --------------------------------------------------------------------------------
-  Release      : v2.4.0
-                 https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.4.0
-  File         : PhobosTournament99-v2.4.0.apk
-  Download     : https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.4.0/PhobosTournament99-v2.4.0.apk
+  Release      : v2.4.1
+                 https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.4.1
+  File         : PhobosTournament99-v2.4.1.apk
+  Download     : https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.4.1/PhobosTournament99-v2.4.1.apk
   Size         : 2,463,459 bytes (about 2.5 MB)
   Package      : com.kokannadian.phobos99
-  Version      : versionName 2.4.0, versionCode 6
+  Version      : versionName 2.4.1, versionCode 7
   SDK          : minSdk 24 (Android 7.0), targetSdk 34
   Permissions  : VIBRATE, INTERNET, ACCESS_NETWORK_STATE (used only for
                    online multiplayer and external links; offline play
@@ -490,7 +515,7 @@ Post-match medals
 
 Install
 
-  1. On the phone, download PhobosTournament99-v2.4.0.apk from the release
+  1. On the phone, download PhobosTournament99-v2.4.1.apk from the release
      page.
   2. Open the downloaded file. If Android asks, allow installs from that
      source (browser or file manager).
@@ -499,14 +524,14 @@ Install
 
 Upgrade from v1.0.0 or any v2.x release
 
-v2.4.0 is signed with the same release key, so installing it over the older
+v2.4.1 is signed with the same release key, so installing it over the older
 version upgrades in place and keeps saved progress. If Android reports a
 signature conflict, the installed copy was signed with a different key;
 uninstall it first (this removes its saves).
 
 Verify the download (optional)
 
-  sha256sum PhobosTournament99-v2.4.0.apk
+  sha256sum PhobosTournament99-v2.4.1.apk
 
   Expected:
   850385a10d142ac973085d3423f92ffdd311f93350a15795f1d63b7a6d7e8015
@@ -536,7 +561,7 @@ Then open http://localhost:8080/ (desktop) or http://localhost:8080/web/
 (offline mobile build).
 
 PWA: web/ includes manifest.webmanifest and a service worker (sw.js, cache
-"phobos99-v2.4.0") that caches the game and Three.js for offline play. Serve
+"phobos99-v2.4.1") that caches the game and Three.js for offline play. Serve
 web/ over HTTPS or localhost, open it in Chrome or another PWA-capable
 browser, and use "Install app" / "Add to Home screen". Service workers do not
 run from file:// URLs.
@@ -561,11 +586,11 @@ individually.
     -alias phobos99 -keyalg RSA -keysize 4096 -validity 10000
 
   KEYSTORE=$PWD/signing/phobos99-release.keystore KS_PASS=<password> \
-    VERSION=2.4.0 android/build-apk.sh
+    VERSION=2.4.1 android/build-apk.sh
 
 The script copies web/ into the APK assets, compiles, aligns, signs (v1/v2/v3),
 verifies, and writes releases/PhobosTournament99-v<VERSION>.apk. The script's
-default VERSION is 2.0.0, so pass VERSION=2.4.0 for the current release.
+default VERSION is 2.0.0, so pass VERSION=2.4.1 for the current release.
 
 Keystore backup warning: the release keystore
 (signing/phobos99-release.keystore) and its password are excluded from Git.
@@ -655,7 +680,7 @@ Releases page.
 
 Note: some files under docs/ were written for the original three-map build and
 do not yet describe every v2.x feature (5 maps, customization,
-online multiplayer); this README reflects v2.4.0.
+online multiplayer); this README reflects v2.4.1.
 
 
 18. KNOWN CONSTRAINTS
