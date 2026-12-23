@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Phobos Tournament '99 - Matchmaking & Real-Time Game Server (v2.3.0)
+ * Phobos Tournament '99 - Matchmaking & Real-Time Game Server (v2.4.1)
  * Copyright (c) 2026 Kaine Mathew Couture. All Rights Reserved.
  */
 
@@ -9,7 +9,7 @@ const http = require('http');
 const crypto = require('crypto');
 const { WebSocketServer, WebSocket } = require('ws');
 
-const VERSION = '2.3.0';
+const VERSION = '2.4.1';
 const PORT = parseInt(process.env.PORT || '8787', 10);
 const HOST = process.env.HOST || '0.0.0.0';
 const MAX_CLIENTS = parseInt(process.env.MAX_CLIENTS || '200', 10);
@@ -20,15 +20,21 @@ const HEARTBEAT_MS = 15000;
 const IDLE_ROOM_TTL_MS = 15 * 60 * 1000;
 const RATE_LIMIT_REFILL_PER_SEC = 65;
 const RATE_LIMIT_BURST = 95;
-const PICKUP_LOCK_MS = 20000;
-const HIT_MAX_BY_WEAPON = {
-  0: 138,
-  1: 38,
-  2: 24,
-  3: 70,
-  4: 85,
-  5: 41
-};
+// The client respawns a pickup 15 s after it is taken (pk.timer = 15). Keep the duplicate-claim
+// lock just under that so a legitimate re-pickup right after respawn is never dropped.
+const PICKUP_LOCK_MS = 14500;
+// Every pickup type and index the client places (web/index.html buildMap): 11 pickups, indexes 0-10.
+const VALID_PICKUP_TYPES = new Set(['amp', 'shield', 'mega', 'bfg', 'rockets', 'medkit', 'armor', 'cells', 'shells']);
+const MAX_PICKUP_IDX = 10;
+// Highest legitimate online hit, derived from the client weapon code:
+//   direct/alt/headshot: Impact Hammer alt 95 x 1.45 headshot = 138
+//   splash = max(8, round(maxDmg * 0.45 * falloff)); splash is tagged with the attacker's CURRENT weapon,
+//   so any weapon id can carry any explosion:
+//     Redeemer (BFG) 370 -> 167, shock combo 300 -> 135, barrel 135 -> 61, rocket / flak bomb 125 -> 56
+//   The client does not apply the Damage Amp or Instagib multipliers to online PvP hits, but allow a
+//   x2 amp margin on top of the largest value anyway: 167 * 2 = 334. Anything above is rejected.
+const MAX_LEGIT_HIT = 167;
+const HIT_DAMAGE_CAP = MAX_LEGIT_HIT * 2;
 
 const VALID_MODES = new Set(['online_dm', 'online_coop']);
 const VALID_VARIANTS = new Set(['standard', 'bloodmoon', 'hypernight']);
@@ -246,6 +252,7 @@ function startRoomMatch(room) {
   room.lastActivityAt = Date.now();
   room.rematch = { 1: false, 2: false };
   room.startedAt = Date.now();
+  room.claimedPickups = new Map();
   initCombatState(room);
 
   broadcastRoom(room, {
@@ -348,9 +355,15 @@ function leaveCurrentRoom(client, reason) {
         },
         room: serializeRoom(room)
       });
-      send(remaining, { type: 'room_update', slot: 1, room: serializeRoom(room) });
+      // Back to the lobby: the room waits for a new opponent (or the same one) to join by code.
+      room.status = 'waiting';
+      room.ready = { 1: false, 2: false };
+      room.rematch = { 1: false, 2: false };
+      room.claimedPickups = new Map();
+      send(remaining, { type: 'room_update', slot: getSlot(room, remainingId), room: serializeRoom(room) });
+    } else {
+      room.status = 'waiting';
     }
-    room.status = 'ended';
   } else {
     if (remaining) {
       send(remaining, {
@@ -624,8 +637,9 @@ function handleMessage(client, msg) {
     const weaponId = Number.isInteger(rawWeaponId) && rawWeaponId >= 0 && rawWeaponId <= 5
       ? String(rawWeaponId)
       : 'wpn';
-    const weaponMax = HIT_MAX_BY_WEAPON[weaponId] || 150;
-    const dmg = Math.round(clamp(msg.dmg, 1, weaponMax, 20));
+    const requested = Number(msg.dmg);
+    if (Number.isFinite(requested) && requested > HIT_DAMAGE_CAP) return;
+    const dmg = Math.round(clamp(msg.dmg, 1, HIT_DAMAGE_CAP, 20));
 
     const abs = Math.min(vic.armor, dmg * 0.65);
     vic.armor = Math.max(0, Math.round((vic.armor - abs) * 10) / 10);
@@ -704,8 +718,7 @@ function handleMessage(client, msg) {
     const st = room.combat[mySlot];
     const now = Date.now();
     if (!room.claimedPickups) room.claimedPickups = new Map();
-    const validTypes = new Set(['medkit', 'mega', 'armor', 'shield']);
-    if (idx < 0 || !validTypes.has(pType)) return;
+    if (idx < 0 || idx > MAX_PICKUP_IDX || !VALID_PICKUP_TYPES.has(pType)) return;
     const lockUntil = room.claimedPickups.get(idx) || 0;
     if (now < lockUntil) return;
     room.claimedPickups.set(idx, now + PICKUP_LOCK_MS);

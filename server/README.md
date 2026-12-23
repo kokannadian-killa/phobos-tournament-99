@@ -1,4 +1,4 @@
-# Phobos Tournament '99 — Matchmaking & Online Server (v2.3.0)
+# Phobos Tournament '99 — Matchmaking & Online Server (v2.4.1)
 
 Lightweight, self-hostable Node.js + WebSocket matchmaking and real-time game server for **Phobos Tournament '99**.
 
