@@ -503,7 +503,7 @@ Post-match medals
                  https://github.com/kokannadian-killa/phobos-tournament-99/releases/tag/v2.4.1
   File         : PhobosTournament99-v2.4.1.apk
   Download     : https://github.com/kokannadian-killa/phobos-tournament-99/releases/download/v2.4.1/PhobosTournament99-v2.4.1.apk
-  Size         : 2,463,459 bytes (about 2.5 MB)
+  Size         : 2,463,458 bytes (about 2.5 MB)
   Package      : com.kokannadian.phobos99
   Version      : versionName 2.4.1, versionCode 7
   SDK          : minSdk 24 (Android 7.0), targetSdk 34
@@ -511,7 +511,7 @@ Post-match medals
                    online multiplayer and external links; offline play
                    needs no connection)
   Orientation  : Landscape (sensorLandscape), immersive full-screen
-  SHA-256      : 850385a10d142ac973085d3423f92ffdd311f93350a15795f1d63b7a6d7e8015
+  SHA-256      : 6b9f54c306775241e5beee282d2c1ec66b6904229a08b06a8605a7025343df97
 
 Install
 
@@ -534,7 +534,7 @@ Verify the download (optional)
   sha256sum PhobosTournament99-v2.4.1.apk
 
   Expected:
-  850385a10d142ac973085d3423f92ffdd311f93350a15795f1d63b7a6d7e8015
+  6b9f54c306775241e5beee282d2c1ec66b6904229a08b06a8605a7025343df97
 
 Back button in the app
 

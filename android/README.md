@@ -95,7 +95,7 @@ v2.4.1 is signed with the same release key as v1.0.0 and earlier v2.x releases, 
 | Version | `versionName 2.4.1`, `versionCode 7` |
 | SDK | `minSdk 24`, `targetSdk 34` |
 | Permissions | `VIBRATE` only |
-| SHA-256 | `55afc50544640e7ec43feef2955163a4cf303eb1f6d9a6205a9ff04b4a6b2b36` |
+| SHA-256 | `6b9f54c306775241e5beee282d2c1ec66b6904229a08b06a8605a7025343df97` |
 
 ## License
 
